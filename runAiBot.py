@@ -1295,42 +1295,32 @@ def apply_to_jobs(search_terms_list: list[str] = None) -> None:
     domains_dict = globals().get('domain_search_terms', {})
     if not domains_dict:
         domains_dict = {
-            "Full Stack / MERN": [
+            "Full Stack Developer": [
                 "Full Stack Developer Intern",
-                "MERN Stack Developer Intern",
                 "Full Stack Engineer Intern",
-                "MERN Stack Intern",
-                "Web Developer Intern",
+                "Full Stack Web Developer Intern",
+                "Full Stack Intern Remote",
+                "Junior Full Stack Developer Intern",
+                "Full Stack Developer",
+                "Full Stack Intern",
             ],
-            "Frontend": [
-                "Frontend Developer Intern",
-                "React Developer Intern",
-                "React.js Intern",
-                "Next.js Developer Intern",
-                "Frontend Engineer Intern",
-                "UI Developer Intern",
+            "MERN Stack Developer": [
+                "MERN Stack Developer Intern",
+                "MERN Developer Intern",
+                "MERN Stack Intern Remote",
+                "React Node MERN Developer Intern",
+                "MERN Developer",
+                "MERN Stack Engineer Intern",
             ],
-            "Backend": [
+            "Backend Developer": [
                 "Backend Developer Intern",
                 "Node.js Developer Intern",
-                "Node.js Intern",
+                "Node.js Backend Developer Intern",
                 "Backend Engineer Intern",
-                "Express.js Intern",
-                "API Developer Intern",
-            ],
-            "DevOps & Cloud": [
-                "DevOps Intern",
-                "Cloud Engineer Intern",
-                "Platform Engineer Intern",
-                "Site Reliability Intern",
-                "Infrastructure Intern",
-            ],
-            "Software Engineering": [
-                "Software Engineer Intern",
-                "Software Developer Intern",
-                "JavaScript Developer Intern",
-                "TypeScript Developer Intern",
-                "Junior Software Developer Intern",
+                "Express.js Developer Intern",
+                "API Backend Developer Intern",
+                "Node.js Intern Remote",
+                "Backend Intern Remote",
             ],
         }
 

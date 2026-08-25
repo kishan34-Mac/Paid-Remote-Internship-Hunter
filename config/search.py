@@ -1,67 +1,44 @@
 '''
-Author:     Sai Vignesh Golla
-LinkedIn:   https://www.linkedin.com/in/saivigneshgolla/
-
-Copyright (C) 2024 Sai Vignesh Golla
-
-License:    GNU Affero General Public License
-            https://www.gnu.org/licenses/agpl-3.0.en.html
-            
-GitHub:     https://github.com/GodsScion/Auto_job_applier_linkedIn
-
-Support me: https://github.com/sponsors/GodsScion
-
-version:    26.01.20.5.08
+Author:     Sai Vignesh Golla & Kishan Singh
+GitHub:     https://github.com/kishan34-Mac/Paid-Remote-Internship-Hunter
 '''
 
 
 ###################################################### LINKEDIN SEARCH PREFERENCES ######################################################
 
 # These Sentences are Searched in LinkedIn
-# 🎯 5 DISTINCT TECHNICAL DOMAINS — OPTIMIZED FOR PAID REMOTE INTERNSHIPS
-# Structured to ensure maximum yield of high-quality paid remote internships across technical tracks
+# 🎯 3 CORE TECHNICAL TRACKS — TUNED EXCLUSIVELY FOR FULL STACK, MERN, AND BACKEND DEVELOPER ROLES
 domain_search_terms = {
-    "Full Stack / MERN Remote": [
+    "Full Stack Developer Remote": [
         "Full Stack Developer Intern",
-        "MERN Stack Developer Intern",
-        "Full Stack Intern Remote",
-        "Web Developer Intern Remote",
         "Full Stack Engineer Intern",
-        "MERN Stack Intern",
-        "Web Development Intern",
+        "Full Stack Web Developer Intern",
+        "Full Stack Intern Remote",
+        "Junior Full Stack Developer Intern",
+        "Full Stack Developer",
+        "Full Stack Intern",
+        "Full Stack Software Engineer Intern",
     ],
-    "Frontend Remote": [
-        "Frontend Developer Intern",
-        "React Developer Intern",
-        "React.js Intern",
-        "Next.js Developer Intern",
-        "Frontend Engineer Intern Remote",
-        "UI Developer Intern",
-        "React Intern Remote",
+    "MERN Stack Developer Remote": [
+        "MERN Stack Developer Intern",
+        "MERN Developer Intern",
+        "MERN Stack Intern Remote",
+        "React Node MERN Developer Intern",
+        "MERN Developer",
+        "MERN Stack Engineer Intern",
+        "MERN Web Developer Intern",
     ],
-    "Backend Remote": [
+    "Backend Developer Remote": [
         "Backend Developer Intern",
         "Node.js Developer Intern",
-        "Node.js Intern Remote",
+        "Node.js Backend Developer Intern",
         "Backend Engineer Intern",
-        "Express.js Intern",
-        "API Developer Intern",
+        "Express.js Developer Intern",
+        "API Backend Developer Intern",
+        "Node.js Intern Remote",
         "Backend Intern Remote",
-    ],
-    "JavaScript & TypeScript Remote": [
-        "JavaScript Developer Intern",
-        "TypeScript Developer Intern",
-        "JavaScript Intern Remote",
-        "TypeScript Intern Remote",
-        "Node.js TypeScript Intern",
-        "Frontend TypeScript Intern",
-    ],
-    "Software Engineering Remote": [
-        "Software Engineer Intern",
-        "Software Developer Intern",
-        "Junior Web Developer Intern",
-        "Software Intern Remote",
-        "Junior Software Developer Intern",
+        "Backend Developer",
+        "Junior Backend Developer Intern",
     ],
 }
 
@@ -85,7 +62,7 @@ You could set your preferences or leave them as empty to not select options exce
 
 sort_by = "Most recent"            # "Most recent" — fresh listings get seen first by recruiters
 date_posted = "Past week"          # "Past week" — fresh posts ensure high visibility and 3x faster recruiter responses
-salary = ""                        # Leave empty — unneeded for unpaid internships
+salary = ""                        # Leave empty — unneeded for stipend-based internships
 
 easy_apply_only = True             # Only Easy Apply — maximum application velocity
 
@@ -128,10 +105,28 @@ about_company_bad_words = ["Crossover"]       # (dynamic multiple search) or lea
 # Skip checking for `about_company_bad_words` for these companies if they have these good words in their 'About Company' section...
 about_company_good_words = []      # (dynamic multiple search) or leave empty as [].
 
-# 🚫 SKIPPED KEYWORDS FILTER — STRICTLY SKIP UNPAID / NO-STIPEND & PYTHON FIELD JOBS
-# All unpaid internships and Python field roles are strictly skipped.
+# 🚫 SKIPPED KEYWORDS FILTER — STRICTLY SKIP UNPAID / NO-STIPEND & NON-TARGET DOMAINS
 bad_words = [
-    # 🚫 Python Field Exclusion (Per User Request: Don't apply in Python field)
+    # 🚫 Non-Target Roles Exclusion (Tuned for Full Stack, MERN, Backend only)
+    "graphic designer",
+    "ui/ux designer",
+    "product designer",
+    "sales intern",
+    "sales development",
+    "marketing intern",
+    "digital marketing",
+    "business development intern",
+    "bda intern",
+    "hr intern",
+    "human resources",
+    "content writer",
+    "copywriter",
+    "social media intern",
+    "qa manual tester",
+    "seo intern",
+    "data entry",
+
+    # 🚫 Python Field Exclusion
     "python developer",
     "python intern",
     "python internship",
@@ -186,14 +181,3 @@ did_masters = False                 # True or False, Note: True or False are cas
 # Avoid applying to jobs if their required experience is above your current_experience. (Set value as -1 if you want to apply to all ignoring their required experience...)
 current_experience = 2             # Integers > -2 (Ex: -1, 0, 1, 2, 3, 4...)
 ##
-
-
-
-
-
-
-############################################################################################################
-'''
-THANK YOU for using my tool 😊! Wishing you the best in your job hunt 🙌🏻!
-'''
-############################################################################################################

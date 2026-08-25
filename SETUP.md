@@ -108,13 +108,11 @@ Open `config/questions.py` and customize:
 - `linkedin_headline` & `linkedin_summary`: Tailored summary for internship applications
 
 #### 4. Review Search Domains & Filters (`config/search.py`)
-Pre-configured for high-yield technical tracks:
-- **Full Stack / MERN Remote**
-- **Frontend Remote**
-- **Backend Remote**
-- **JavaScript & TypeScript Remote**
-- **Software Engineering Remote**
-- **Strict Filters**: Automatically skips unpaid / zero-stipend roles and Python-only jobs (customizable).
+Pre-configured and tuned exclusively for:
+- **Full Stack Developer Remote**
+- **MERN Stack Developer Remote**
+- **Backend Developer Remote (Node.js / Express)**
+- **Strict Filters**: Automatically skips unpaid / zero-stipend roles, non-target jobs, and Python-only postings.
 
 #### 5. Review Bot Settings (`config/settings.py`)
 - `run_in_background = False` (set `True` for headless mode)

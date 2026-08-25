@@ -6,20 +6,18 @@
 [![Google Gemini](https://img.shields.io/badge/AI-Google_Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://aistudio.google.com/)
 [![License: AGPL-3.0](https://img.shields.io/badge/License-AGPL_3.0-orange.svg?style=for-the-badge)](LICENSE)
 
-An intelligent, autonomous LinkedIn bot and real-time web dashboard engineered to hunt and apply for **100% Verified Paid Remote Internships** across high-yield technical tracks (Full Stack, MERN, Frontend, Backend, TypeScript, Software Engineering).
+An intelligent, autonomous LinkedIn bot and real-time web dashboard engineered to hunt and apply for **100% Verified Paid Remote Internships** tuned exclusively for **Full Stack Developer**, **MERN Stack Developer**, and **Backend Developer** roles.
 
 ---
 
 ## ⚡ Key Highlights & Features
 
-- 🎯 **Targeted Domain Search Matrix**:
-  - **Full Stack / MERN Remote** (React, Node.js, Express, MongoDB)
-  - **Frontend Remote** (React, Next.js, TypeScript, UI Development)
-  - **Backend Remote** (Node.js, Express, REST APIs, Microservices)
-  - **JavaScript & TypeScript Remote**
-  - **Software Engineering Remote**
+- 🎯 **Laser-Focused Role Targeting**:
+  - **Full Stack Developer Remote** (Full Stack Intern, Full Stack Engineer Intern, Full Stack Web Dev)
+  - **MERN Stack Developer Remote** (React.js, Node.js, Express.js, MongoDB)
+  - **Backend Developer Remote** (Node.js, Express.js, REST APIs, Microservices)
 - 🚫 **Negative Keyword & Unpaid Internship Filter**:
-  - Automatically screens job descriptions to **skip unpaid, zero-stipend, volunteer, and non-target listings**.
+  - Automatically screens job descriptions to **skip unpaid, zero-stipend, volunteer, and non-target listings (sales, marketing, designers, python-only, etc.)**.
 - 🧠 **AI-Powered Screener & Question Answering**:
   - Powered by **Google Gemini 2.5 Flash**, **OpenAI**, or **DeepSeek** to dynamically answer recruiter questions, calculate experience, and adapt responses.
 - 🖥️ **Live Glassmorphism Web Dashboard (`app.py`)**:

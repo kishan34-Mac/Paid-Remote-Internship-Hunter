@@ -52,13 +52,13 @@ current_ctc = 0                 # 0 for student. Do NOT use quotes
 notice_period = 0               # Immediate availability
 
 # Your LinkedIn headline in quotes
-linkedin_headline = "BCA Student | Full Stack Developer | React.js, Node.js, Express, MongoDB, TypeScript, Python | Seeking Paid Internship"
+linkedin_headline = "BCA Student | Full Stack Developer | MERN Stack | Backend Developer (Node.js, Express, MongoDB, REST APIs) | Seeking Paid Remote Internship"
 
 # Your summary in quotes
 linkedin_summary = """
-Dedicated BCA student (2024–2027, CGPA 8.56) actively seeking Paid Internship opportunities in Full Stack / MERN / Backend / Frontend Development.
-Proven track record with 3 internships (Athenura, IISPPR, Virtual) delivering 15+ RESTful API endpoints, full-stack CRM systems, and AI-powered web applications.
-Proficient in React.js, Node.js, Express.js, MongoDB, TypeScript, and Python.
+Dedicated BCA student (2024–2027, CGPA 8.56) actively seeking Paid Internship opportunities in Full Stack Developer, MERN Stack Developer, and Backend Developer roles.
+Proven track record with 3 internships delivering 15+ RESTful API endpoints, full-stack CRM systems, and scalable MERN architectures.
+Proficient in React.js, Node.js, Express.js, MongoDB, TypeScript, and REST API development.
 Available immediately | 100% Remote / Hybrid / On-site | Full-time / Part-time commitment | Expected Stipend: ₹15,000–₹30,000/month.
 """
 
@@ -66,7 +66,7 @@ Available immediately | 100% Remote / Hybrid / On-site | Full-time / Part-time c
 cover_letter = """
 Dear Hiring Manager,
 
-I am Kishan Singh, a BCA student (2024–2027, CGPA 8.56) from Delhi, actively seeking a Paid Internship opportunity in Software Development / Full Stack / Frontend / Backend Engineering. I bring hands-on production experience across the MERN stack (React.js, Node.js, Express.js, MongoDB), TypeScript, JavaScript, and Python.
+I am Kishan Singh, a BCA student (2024–2027, CGPA 8.56) from Delhi, actively seeking a Paid Internship opportunity as a Full Stack Developer, MERN Stack Developer, or Backend Developer. I bring hands-on production experience across the MERN stack (React.js, Node.js, Express.js, MongoDB), TypeScript, RESTful API design, and scalable backend architecture.
 
 In my recent internships at Athenura and IISPPR, I engineered 15+ RESTful API endpoints for client platforms, designed scalable MongoDB schemas, and independently built a full-stack CRM system with JWT role-based authentication. Additionally, I have developed and deployed AI-integrated web applications (AI Code Reviewer, AI Blog Generator) live on Vercel.
 
@@ -83,7 +83,7 @@ GitHub: https://github.com/kishan34-Mac | LinkedIn: https://www.linkedin.com/in/
 # Your user_information_all for AI assistant integration
 user_information_all = """
 NAME: Kishan Singh
-ROLE: Full Stack Developer (MERN Stack Specialist) / Frontend Developer / Backend Developer / Software Engineer Intern
+ROLE: Full Stack Developer / MERN Stack Developer / Backend Developer Intern
 LOCATION: Delhi, India
 PHONE: +91 9696255795
 EMAIL: kiishansingh3@gmail.com
