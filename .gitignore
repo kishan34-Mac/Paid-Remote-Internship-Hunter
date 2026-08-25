@@ -1,0 +1,58 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Sensitive Configuration & Credentials
+config/secrets.py
+config/personals.py
+secrets.py
+personals.py
+apikeys.py
+*.env
+.env
+
+# Drivers and Browser Binaries
+.drivers/
+chromedriver*
+geckodriver*
+*.exe
+*.zip
+
+# Logs and runtime artifacts
+logs/*.txt
+logs/*.log
+logs/bot_status.json
+logs/screenshots/
+!logs/.gitkeep
+
+# Application History & Generated Data
+all excels/*.csv
+!all excels/.gitkeep
+
+# Generated & Personal Resumes
+Resume/*.pdf
+!Resume/.gitkeep
+all resumes/default/*.pdf
+!all resumes/default/.gitkeep
+all resumes/temp/*
+!all resumes/temp/.gitkeep
+
+# IDEs & OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project

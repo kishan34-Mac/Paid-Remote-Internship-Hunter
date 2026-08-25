@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paid Remote Internship Hunter — Kishan Singh</title>
+    <meta name="description" content="Automated LinkedIn Hunter specialized in finding and applying to 100% Paid Remote Internships across Full Stack, MERN, React, Node.js, Python, and Software Engineering.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #070913;
+            --card-bg: rgba(16, 20, 36, 0.82);
+            --card-border: rgba(56, 189, 248, 0.15);
+            --accent-cyan: #38bdf8;
+            --accent-blue: #3b82f6;
+            --accent-indigo: #6366f1;
+            --accent-teal: #14b8a6;
+            --accent-purple: #a855f7;
+            --success-color: #22c55e;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border-color: #1e293b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 55%),
+                radial-gradient(at 100% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(20, 184, 166, 0.08) 0px, transparent 55%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            padding: 28px;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1440px; margin: 0 auto; }
+
+        /* ── HEADER ── */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.15);
+        }
+
+        .header-left { display: flex; align-items: center; gap: 16px; }
+
+        .bot-icon {
+            width: 50px; height: 50px;
+            background: linear-gradient(135deg, #0ea5e9, #6366f1);
+            border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 24px rgba(56, 189, 248, 0.35);
+            flex-shrink: 0;
+        }
+
+        .header-title-block { display: flex; flex-direction: column; gap: 4px; }
+
+        h1 {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8, #818cf8, #34d399);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-sub {
+            font-size: 12.5px;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        .header-sub span {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: inline-flex; align-items: center; gap: 7px;
+            padding: 7px 16px; border-radius: 9999px;
+            font-size: 11px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            backdrop-filter: blur(8px);
+        }
+        .badge-running {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
+        }
+        .badge-stopped {
+            background: rgba(239, 68, 68, 0.12);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+        .pulse-dot {
+            width: 8px; height: 8px; border-radius: 50%; display: inline-block;
+        }
+        .badge-running .pulse-dot {
+            background-color: #22c55e;
+            box-shadow: 0 0 10px #22c55e;
+            animation: pulse 1.5s infinite;
+        }
+        .badge-stopped .pulse-dot { background-color: #ef4444; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(0.95); opacity: 0.8; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .header-right { display: flex; align-items: center; gap: 14px; }
+
+        .controls { display: flex; gap: 10px; }
+
+        .btn {
+            padding: 11px 22px; border-radius: 10px;
+            font-weight: 700; font-size: 13px; cursor: pointer;
+            border: none; transition: all 0.2s ease;
+            display: inline-flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+            letter-spacing: 0.3px;
+        }
+        .btn-start {
+            background: linear-gradient(135deg, #0284c7, #38bdf8);
+            color: #04101e;
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.50);
+        }
+        .btn-stop {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+        .btn-stop:hover {
+            transform: translateY(-2px);
+            background: rgba(239, 68, 68, 0.25);
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.3);
+        }
+
+        /* ── DOMAIN TICKER ── */
+        .domain-ticker {
+            background: rgba(56, 189, 248, 0.06);
+            border: 1px solid rgba(56, 189, 248, 0.16);
+            border-radius: 10px;
+            padding: 10px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+        }
+        .ticker-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-cyan);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .ticker-domains {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .domain-chip {
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            background: rgba(56, 189, 248, 0.12);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+
+        /* ── PROGRESS BAR ── */
+        .progress-bar-container {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 16px 22px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(12px);
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text-sub);
+        }
+        .progress-info strong { color: var(--text-main); }
+        .progress-track {
+            height: 10px;
+            background-color: #0b1120;
+            border-radius: 9999px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.04);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #0284c7, #38bdf8, #34d399);
+            border-radius: 9999px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
+        }
+
+        /* ── METRICS GRID ── */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 20px;
+            backdrop-filter: blur(14px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.30);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .card:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            letter-spacing: 0.9px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .card-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .card-subtitle {
+            font-size: 11px;
+            color: var(--text-sub);
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* ── CURRENT ACTIVITY CARD ── */
+        .activity-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .activity-icon {
+            width: 38px; height: 38px;
+            background: linear-gradient(135deg, rgba(56,189,248,0.2), rgba(99,102,241,0.2));
+            border: 1px solid rgba(56,189,248,0.3);
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .activity-info { flex: 1; }
+        .activity-label {
+            font-size: 11px;
+            color: var(--text-sub);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            margin-bottom: 3px;
+        }
+        .activity-step {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+        .platform-badge {
+            padding: 5px 12px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(56, 189, 248, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+        }
+
+        /* ── CONSOLE ── */
+        .log-section {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(14px);
+        }
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            letter-spacing: 0.8px;
+        }
+        .log-console {
+            background-color: #030712;
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Menlo', monospace;
+            font-size: 12px;
+            line-height: 1.65;
+            padding: 14px 18px;
+            border-radius: 10px;
+            height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            border: 1px solid rgba(56, 189, 248, 0.12);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.8);
+        }
+
+        /* ── TABLE ── */
+        .filter-bar {
+            display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;
+        }
+        .search-input {
+            background: #0b1120;
+            border: 1px solid rgba(56,189,248,0.15);
+            border-radius: 8px;
+            padding: 9px 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            flex: 1;
+            min-width: 220px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { border-color: rgba(56,189,248,0.5); }
+        .filter-select {
+            background: #0b1120;
+            border: 1px solid rgba(56,189,248,0.15);
+            border-radius: 8px;
+            padding: 9px 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 13px;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .table-container { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+        th {
+            background-color: rgba(11, 17, 32, 0.95);
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            padding: 13px 16px;
+            text-align: left;
+            border-bottom: 1px solid rgba(56,189,248,0.12);
+        }
+        th:first-child { border-top-left-radius: 10px; }
+        th:last-child { border-top-right-radius: 10px; }
+        td {
+            padding: 13px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        tr:hover td { background-color: rgba(56,189,248,0.04); }
+
+        .type-badge {
+            padding: 4px 10px; border-radius: 6px;
+            font-size: 11px; font-weight: 700; display: inline-block;
+        }
+        .type-internship {
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+        }
+        .type-fulltime {
+            background: rgba(168, 85, 247, 0.12);
+            color: #c084fc;
+            border: 1px solid rgba(168, 85, 247, 0.25);
+        }
+        .work-style-badge {
+            padding: 3px 8px; border-radius: 5px;
+            font-size: 11px; font-weight: 600;
+        }
+        .style-remote { background: rgba(34,197,94,0.12); color: #4ade80; }
+        .style-hybrid { background: rgba(56,189,248,0.12); color: #38bdf8; }
+        .style-onsite { background: rgba(99,102,241,0.12); color: #818cf8; }
+
+        a.job-link {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s ease;
+        }
+        a.job-link:hover { color: #bae6fd; text-decoration: underline; }
+        a.ext-link {
+            color: var(--text-sub); text-decoration: none;
+            font-size: 12px; margin-left: 6px;
+        }
+        a.ext-link:hover { color: var(--text-main); }
+
+        .empty-state {
+            text-align: center; padding: 40px;
+            color: var(--text-sub); font-size: 14px;
+        }
+
+        .resume-badge {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 8px; border-radius: 6px;
+            font-size: 11px; font-weight: 600;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            max-width: 170px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .highlight-update {
+            animation: pulseGlow 1.2s ease;
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: scale(1); box-shadow: 0 0 0 rgba(34, 197, 94, 0); }
+            50% { transform: scale(1.02); box-shadow: 0 0 25px rgba(34, 197, 94, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(56,189,248,0.25); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(56,189,248,0.5); }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <header>
+        <div class="header-left">
+            <div class="bot-icon">🌐</div>
+            <div class="header-title-block">
+                <h1>Paid Remote Internship Hunter</h1>
+                <div class="header-sub">
+                    Kishan Singh &nbsp;·&nbsp; Full Stack / MERN / Python &nbsp;·&nbsp;
+                    <span>100% Remote / WFH · AI Tailored Resumes & Real-time Target Tracking (15 Applications)</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div id="agentStatusBadge" class="status-badge badge-stopped">
+                <span class="pulse-dot"></span>
+                <span id="statusText">Bot Offline</span>
+            </div>
+            <div class="controls">
+                <button class="btn btn-start" id="startBtn" onclick="startBot()">▶ Start Remote Hunt</button>
+                <button class="btn btn-stop" id="stopBtn" onclick="stopBot()">⏹ Stop</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Domain Coverage Ticker -->
+    <div class="domain-ticker">
+        <span class="ticker-label">🎯 Targeted Domains</span>
+        <div class="ticker-domains">
+            <span class="domain-chip">Full Stack (MERN)</span>
+            <span class="domain-chip">Frontend (React / Next.js)</span>
+            <span class="domain-chip">Backend (Node.js / Express)</span>
+            <span class="domain-chip">Python & AI/ML</span>
+            <span class="domain-chip">Software Engineering</span>
+            <span class="domain-chip">Web Development</span>
+            <span class="domain-chip">TypeScript / JavaScript</span>
+        </div>
+    </div>
+
+    <!-- Current Activity -->
+    <div class="activity-card" id="activityCard">
+        <div class="activity-icon">⚡</div>
+        <div class="activity-info">
+            <div class="activity-label">Current Action <span id="lastUpdated" style="font-size: 10.5px; color: var(--text-sub); margin-left: 8px;"></span></div>
+            <div class="activity-step" id="currentStep">Idle — waiting to start</div>
+        </div>
+        <span class="platform-badge" id="platformBadge">LinkedIn Remote</span>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container" id="progressBarCard">
+        <div class="progress-info">
+            <span>Paid Remote Internships Applied: <strong id="progressText">0 / 15</strong></span>
+            <span>Target Progress: <strong id="pctText">0%</strong></span>
+        </div>
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <!-- Metrics Grid -->
+    <div class="grid">
+        <div class="card" id="cardRemote">
+            <div class="card-title">🏠 Remote Internships</div>
+            <div class="card-value" style="color: var(--accent-cyan);" id="remoteApps">0</div>
+            <div class="card-subtitle">Target: 15 / session</div>
+        </div>
+        <div class="card" id="cardEasyApplied">
+            <div class="card-title">✅ Easy Applied</div>
+            <div class="card-value" style="color: var(--success-color);" id="successfulApps">0</div>
+            <div class="card-subtitle">Submitted Successfully</div>
+        </div>
+        <div class="card" id="cardTotal">
+            <div class="card-title">🎓 Paid Internships</div>
+            <div class="card-value" style="color: #818cf8;" id="internshipsApplied">0</div>
+            <div class="card-subtitle">Verified Paid Roles</div>
+        </div>
+        <div class="card" id="cardQuota">
+            <div class="card-title">⏳ Remaining Quota</div>
+            <div class="card-value" style="color: var(--warning-color);" id="remainingQuota">15</div>
+            <div class="card-subtitle">Out of 15 target</div>
+        </div>
+    </div>
+
+    <!-- Live Console -->
+    <div class="log-section">
+        <div class="section-header">
+            <span class="section-title">📡 Live Bot Automation Console</span>
+            <span style="font-size: 11px; color: var(--text-sub);">Auto-refreshes every 2s</span>
+        </div>
+        <div class="log-console" id="logConsole">Waiting for bot to start — click "▶ Start Remote Hunt" to begin applying to verified paid remote internships...</div>
+    </div>
+
+    <!-- Applied Internships History Table -->
+    <div class="card" id="tableCard">
+        <div class="section-header" style="margin-bottom: 14px;">
+            <span class="section-title">📋 Applied Paid Remote Internships History</span>
+            <span id="jobCountLabel" style="font-size: 12px; color: var(--text-sub);">0 Applications</span>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput" class="search-input"
+                placeholder="🔍 Search by title, company, or location..."
+                onkeyup="filterJobsTable()">
+            <select id="typeFilter" class="filter-select" onchange="filterJobsTable()">
+                <option value="ALL">All Types</option>
+                <option value="Internship">Internships Only</option>
+                <option value="Full-Time">Full-Time Only</option>
+            </select>
+            <select id="workStyleFilter" class="filter-select" onchange="filterJobsTable()">
+                <option value="ALL">All Work Styles</option>
+                <option value="Remote">🏠 Remote</option>
+                <option value="Hybrid">🌐 Hybrid</option>
+                <option value="On-site">🏢 On-site</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Internship Title</th>
+                        <th>Company</th>
+                        <th>Type</th>
+                        <th>Work Style</th>
+                        <th>Tailored Resume</th>
+                        <th>Location</th>
+                        <th>HR Contact</th>
+                        <th>Date Applied</th>
+                    </tr>
+                </thead>
+                <tbody id="jobsBody">
+                    <tr>
+                        <td colspan="9" class="empty-state">
+                            🌐 No applications yet — start the bot to begin hunting paid remote internships!
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let allJobsData = [];
+    let prevSuccessfulApps = -1;
+
+    async function fetchStatus() {
+        try {
+            const res = await fetch('/api/status?t=' + Date.now());
+            const data = await res.json();
+
+            const totalApplied = data.successful_applications || 0;
+            const targetTotal = 15;
+            const remaining = data.remaining_quota !== undefined ? data.remaining_quota : Math.max(0, targetTotal - totalApplied);
+            const progressPct = Math.min(100, Math.round((totalApplied / targetTotal) * 100));
+
+            document.getElementById('internshipsApplied').textContent = data.internships_applied || totalApplied;
+            document.getElementById('successfulApps').textContent = totalApplied;
+            document.getElementById('remoteApps').textContent = data.remote_applications || totalApplied;
+            document.getElementById('remainingQuota').textContent = remaining;
+            document.getElementById('currentStep').textContent = data.current_application_step || 'Idle — waiting to start';
+            document.getElementById('progressText').textContent = `${totalApplied} / ${targetTotal}`;
+            document.getElementById('pctText').textContent = `${progressPct}%`;
+            document.getElementById('progressFill').style.width = `${progressPct}%`;
+
+            if (data.last_updated) {
+                const dt = new Date(data.last_updated);
+                if (!isNaN(dt.getTime())) {
+                    document.getElementById('lastUpdated').textContent = `(Synced ${dt.toLocaleTimeString()})`;
+                }
+            }
+
+            const platform = data.current_platform || 'LinkedIn Remote';
+            document.getElementById('platformBadge').textContent = platform !== 'None' ? platform : 'LinkedIn Remote';
+
+            const badge = document.getElementById('agentStatusBadge');
+            const statusText = document.getElementById('statusText');
+            if (data.status === 'running') {
+                badge.className = 'status-badge badge-running';
+                statusText.textContent = 'Bot Active 🔥';
+            } else {
+                badge.className = 'status-badge badge-stopped';
+                statusText.textContent = 'Bot Offline';
+            }
+
+            // Real-time flash effect when new application arrives!
+            if (prevSuccessfulApps !== -1 && totalApplied > prevSuccessfulApps) {
+                const card = document.getElementById('cardEasyApplied');
+                card.classList.add('highlight-update');
+                setTimeout(() => card.classList.remove('highlight-update'), 1500);
+                fetchAppliedJobs();
+            }
+            prevSuccessfulApps = totalApplied;
+
+        } catch (e) {
+            console.error('Status fetch error:', e);
+        }
+    }
+
+    async function fetchLogs() {
+        try {
+            const res = await fetch('/api/logs?t=' + Date.now());
+            const data = await res.json();
+            const el = document.getElementById('logConsole');
+            if (data.logs) {
+                el.textContent = data.logs;
+                el.scrollTop = el.scrollHeight;
+            }
+        } catch (e) {
+            console.error('Logs fetch error:', e);
+        }
+    }
+
+    async function fetchAppliedJobs() {
+        try {
+            const res = await fetch('/applied-jobs?t=' + Date.now());
+            allJobsData = await res.json();
+            renderJobsTable();
+        } catch (e) {
+            console.error('Jobs fetch error:', e);
+        }
+    }
+
+    function renderJobsTable() {
+        const tbody = document.getElementById('jobsBody');
+        const searchVal = document.getElementById('searchInput').value.toLowerCase();
+        const typeVal = document.getElementById('typeFilter').value;
+        const styleVal = document.getElementById('workStyleFilter').value.toLowerCase();
+
+        tbody.innerHTML = '';
+
+        if (!Array.isArray(allJobsData) || allJobsData.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" class="empty-state">🌐 No applications yet — start the bot to begin hunting paid remote internships!</td></tr>';
+            document.getElementById('jobCountLabel').textContent = '0 Applications';
+            return;
+        }
+
+        const filtered = allJobsData.filter(job => {
+            const matchSearch = !searchVal ||
+                (job.Title && job.Title.toLowerCase().includes(searchVal)) ||
+                (job.Company && job.Company.toLowerCase().includes(searchVal)) ||
+                (job.Work_Location && job.Work_Location.toLowerCase().includes(searchVal));
+            const matchType = typeVal === 'ALL' || job.Type === typeVal;
+            const matchStyle = styleVal === 'all' || (job.Work_Style && job.Work_Style.toLowerCase().includes(styleVal));
+            return matchSearch && matchType && matchStyle;
+        });
+
+        document.getElementById('jobCountLabel').textContent =
+            `${filtered.length} of ${allJobsData.length} Applications`;
+
+        if (filtered.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="9" class="empty-state">No applications match your filters.</td></tr>';
+            return;
+        }
+
+        filtered.forEach((job, idx) => {
+            const tr = document.createElement('tr');
+            const typeBadgeClass = job.Type === 'Internship' ? 'type-internship' : 'type-fulltime';
+            const typLabel = job.Type === 'Internship' ? '🎓 Paid Internship' : job.Type;
+
+            let styleClass = 'style-remote';
+            const styleLow = (job.Work_Style || '').toLowerCase();
+            if (styleLow.includes('hybrid')) styleClass = 'style-hybrid';
+            else if (styleLow.includes('on-site') || styleLow.includes('onsite')) styleClass = 'style-onsite';
+
+            const connectStatus = job.Connect_Request || '';
+            const isConnectSent = connectStatus.includes('Connected') || connectStatus.includes('Sent') || connectStatus.includes('Noted');
+
+            let hrContactHtml = '<span style="color:var(--text-sub)">—</span>';
+            if (job.HR_Name && job.HR_Name !== 'Unknown') {
+                const hrLink = job.HR_Link && job.HR_Link !== 'Unknown' ? job.HR_Link : '#';
+                const safeTitle = (job.Title || '').replace(/'/g, "");
+                const safeCompany = (job.Company || '').replace(/'/g, "");
+                const safeHr = (job.HR_Name || '').replace(/'/g, "");
+                const outreachMsg = `Hi ${safeHr.split(' ')[0]}, I just applied for the ${safeTitle} role at ${safeCompany}. With hands-on MERN & Full Stack experience and 0-day immediate availability, I'd love to connect! Best, Kishan`;
+                hrContactHtml = `
+                    <div style="display:flex; flex-direction:column; gap:4px;">
+                        <a href="${hrLink}" target="_blank" class="job-link" style="font-weight:600;">👤 ${job.HR_Name}</a>
+                        ${isConnectSent ? '<span style="font-size:10.5px; color:#4ade80; font-weight:600;">⚡ Outreach Sent</span>' : ''}
+                        <button onclick="copyOutreachNote('${encodeURIComponent(outreachMsg)}', '${hrLink}')" style="background:rgba(56,189,248,0.15); border:1px solid rgba(56,189,248,0.3); color:#38bdf8; font-size:10.5px; border-radius:6px; padding:3px 7px; cursor:pointer; font-weight:600;" title="Copy recruiter note & open LinkedIn">💬 Quick Follow-up</button>
+                    </div>
+                `;
+            }
+
+            const resumeName = job.Resume || 'Tailored Resume';
+            const resumeDisplay = resumeName.length > 22 ? resumeName.substring(0, 19) + '...' : resumeName;
+
+            tr.innerHTML = `
+                <td style="color:var(--text-sub);font-weight:600">${idx + 1}</td>
+                <td>
+                    <a href="${job.Job_Link}" target="_blank" class="job-link">${job.Title}</a>
+                    ${job.External_Job_link && job.External_Job_link !== 'Easy Applied'
+                        ? `<a href="${job.External_Job_link}" target="_blank" class="ext-link" title="External Link">↗</a>`
+                        : ''}
+                </td>
+                <td><strong>${job.Company || 'N/A'}</strong></td>
+                <td><span class="type-badge ${typeBadgeClass}">${typLabel}</span></td>
+                <td><span class="work-style-badge ${styleClass}">${job.Work_Style || 'Remote'}</span></td>
+                <td><span class="resume-badge" title="${resumeName}">📄 ${resumeDisplay}</span></td>
+                <td style="color:var(--text-sub);font-size:12px">${job.Work_Location || 'Remote'}</td>
+                <td>${hrContactHtml}</td>
+                <td style="color:var(--text-sub);font-size:12px">${job.Date_Applied || '—'}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    }
+
+    function copyOutreachNote(encodedMsg, hrLink) {
+        const msg = decodeURIComponent(encodedMsg);
+        navigator.clipboard.writeText(msg).then(() => {
+            alert("📋 Fast Recruiter Outreach Note Copied to Clipboard!\n\nOpening recruiter profile...");
+            if (hrLink && hrLink !== '#' && hrLink !== 'Unknown') window.open(hrLink, '_blank');
+        }).catch(() => {
+            if (hrLink && hrLink !== '#' && hrLink !== 'Unknown') window.open(hrLink, '_blank');
+        });
+    }
+
+    function filterJobsTable() { renderJobsTable(); }
+
+    async function startBot() {
+        document.getElementById('startBtn').disabled = true;
+        try {
+            const res = await fetch('/api/start', { method: 'POST' });
+            const data = await res.json();
+            alert(data.message || '🌐 Paid Remote Internship Bot started!');
+            fetchStatus();
+            fetchAppliedJobs();
+        } catch (e) {
+            alert('Error starting bot: ' + e);
+        }
+        document.getElementById('startBtn').disabled = false;
+    }
+
+    async function stopBot() {
+        try {
+            const res = await fetch('/api/stop', { method: 'POST' });
+            const data = await res.json();
+            alert(data.message || '⏹ Bot stopped.');
+            fetchStatus();
+        } catch (e) {
+            alert('Error stopping bot: ' + e);
+        }
+    }
+
+    // Fast polling: status every 1.5s, logs every 2s, history every 4s
+    setInterval(fetchStatus, 1500);
+    setInterval(fetchLogs, 2000);
+    setInterval(fetchAppliedJobs, 4000);
+
+    fetchStatus();
+    fetchLogs();
+    fetchAppliedJobs();
+</script>
+</body>
+</html>

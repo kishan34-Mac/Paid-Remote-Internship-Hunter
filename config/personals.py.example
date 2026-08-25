@@ -1,0 +1,38 @@
+'''
+Paid Remote Internship Hunter - Personal Information Template
+Copy this file to `config/personals.py` and fill in your details.
+'''
+
+###################################################### CONFIGURE YOUR TOOLS HERE ######################################################
+
+# >>>>>>>>>>> Easy Apply Questions & Inputs <<<<<<<<<<<
+
+# Your legal name
+first_name = "Firstname"
+middle_name = ""
+last_name = "Lastname"
+
+# Phone number (required for most job applications)
+phone_number = "1234567890"
+
+# What is your current city?
+current_city = "New Delhi"              # Note: If left empty as "", the bot will fill in job's location
+
+# Address details
+street = "Main Street"
+state = "Delhi"
+zipcode = "110001"
+country = "India"
+
+## Equal Opportunity questions
+# What is your ethnicity or race? ("Asian", "White", "Black or African American", "Hispanic/Latino", "Decline", "")
+ethnicity = "Asian"
+
+# How do you identify yourself? ("Male", "Female", "Other", "Decline", "")
+gender = "Male"
+
+# Disability status ("Yes", "No", "Decline")
+disability_status = "Decline"
+
+# Veteran status ("Yes", "No", "Decline")
+veteran_status = "Decline"
