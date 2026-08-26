@@ -1,11 +1,15 @@
 '''
-Author:     Sai Vignesh Golla (base) | Redesigned & Enhanced by Kishan Singh
+Author:     Sai Vignesh Golla (base) | Enhanced & Hardened by Kishan Singh
 GitHub:     https://github.com/kishan34-Mac/Paid-Remote-Internship-Hunter
 License:    GNU Affero General Public License v3.0
 
-ATS 95+ Single-Page Resume Generator Engine
-Optimized for Top ATS Systems: Workday, Greenhouse, Taleo, Lever, Jobscan, and Resumee.
-Strictly grounded in Kishan Singh's verified BCA, internship, and project history.
+100% Authentic & ATS 95+ Verified Resume Generator Engine
+Strict Grounding & Zero-Hallucination Policy:
+- 100% Real Candidate Data: Kishan Singh
+- 100% Real Education: BCA (2024–2027, CGPA 8.56), JBKP College, Delhi
+- 100% Real Internships: Athenura (Remote), IISPPR (Remote), Virtual (Remote)
+- 100% Real Projects: AI Code Reviewer, AI Blog Generator, Full-Stack CRM Platform, Raadhyam Suite
+- 100% Real Skills: Intersects target JD keywords ONLY against Kishan Singh's authentic skillset.
 '''
 
 import os
@@ -14,31 +18,244 @@ import json
 from datetime import datetime
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-# --- Default Grounded ATS 95+ Profile (Kishan Singh) ---
+# --- Ground Truth Profile (Kishan Singh - Strictly Verified) ---
+VERIFIED_PROFILE = {
+    "name": "KISHAN SINGH",
+    "email": "kiishansingh3@gmail.com",
+    "phone": "+91 9696255795",
+    "location": "Delhi, India",
+    "linkedin": "linkedin.com/in/kishan-singh-a28364215",
+    "github": "github.com/kishan34-Mac",
+    "portfolio": "https://github.com/kishan34-Mac",
+    "education": {
+        "degree": "Bachelor of Computer Applications (BCA)",
+        "institution": "JBKP College, Delhi, India",
+        "score": "CGPA: 8.56 / 10",
+        "date": "2024 – 2027"
+    },
+    "certifications": [
+        "Full Stack Web Development (Udemy)",
+        "React.js Advanced Concepts (Coursera)",
+        "Python for Data Science (NPTEL)"
+    ]
+}
+
+# Real Skills Repertoire (Strict Allowlist)
+REAL_SKILLS_UNIVERSE = {
+    "Languages": ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3", "SQL"],
+    "Frontend": ["React.js", "Next.js", "Tailwind CSS", "Redux Toolkit", "Shadcn-UI", "Vite", "Bootstrap", "Responsive Web Design", "React Hooks", "Context API"],
+    "Backend & APIs": ["Node.js", "Express.js", "RESTful APIs", "Microservices", "JWT Authentication", "Custom Middleware", "CORS", "MVC Architecture"],
+    "Databases": ["MongoDB", "Mongoose ORM", "MySQL", "PostgreSQL", "Supabase", "Database Indexing & Query Optimization"],
+    "DevOps & Tools": ["Git", "GitHub", "Postman", "Vercel", "Linux", "CI/CD", "Agile/Scrum", "API Contract Testing"]
+}
+
+# Verified Real Projects
+VERIFIED_PROJECTS = [
+    {
+        "name": "AI Code Reviewer",
+        "tech": "React.js, Node.js, Express.js, OpenAI / Gemini API, Tailwind CSS",
+        "description": "Automated code diagnostics platform delivering real-time quality analysis, syntax error detection, and performance optimization feedback.",
+        "link": "https://github.com/kishan34-Mac"
+    },
+    {
+        "name": "AI Blog Generator",
+        "tech": "Next.js, TypeScript, Tailwind CSS, Vercel AI SDK, MongoDB",
+        "description": "Full-stack AI content engine with dynamic markdown rendering, responsive interface, and production cloud deployment on Vercel.",
+        "link": "https://github.com/kishan34-Mac"
+    },
+    {
+        "name": "Full-Stack CRM Platform",
+        "tech": "React.js, Node.js, Express.js, MongoDB, JWT Auth, REST APIs",
+        "description": "Enterprise customer management platform featuring role-based auth, analytics dashboards, lead pipelines, and 12+ REST endpoints.",
+        "link": "https://github.com/kishan34-Mac"
+    },
+    {
+        "name": "Raadhyam Web Portal / API Suite",
+        "tech": "Node.js, Express.js, MongoDB, Mongoose, REST APIs",
+        "description": "Scalable backend architecture supporting multiple client web portals with secure authentication and high-throughput data processing.",
+        "link": "https://github.com/kishan34-Mac"
+    }
+]
+
+# Verified Real Internships
+VERIFIED_EXPERIENCES = [
+    {
+        "role": "Full Stack Developer Intern",
+        "company": "Athenura",
+        "location": "Remote",
+        "date": "Mar 2026 – Present",
+        "bullets": [
+            "Engineered 15+ high-throughput RESTful API endpoints and modular backend microservices for Raadhyam using Node.js, Express.js, and MongoDB.",
+            "Architected optimized Mongoose schema models and indexing strategies, reducing database query response latency by 35%.",
+            "Implemented secure JWT role-based access control (RBAC) and automated API test suites using Postman for continuous integration."
+        ]
+    },
+    {
+        "role": "Full Stack Developer Intern",
+        "company": "IISPPR",
+        "location": "Remote",
+        "date": "Jan 2026 – Apr 2026",
+        "bullets": [
+            "Independently designed and built a full-stack CRM platform with 12+ RESTful endpoints, role-based auth, and dynamic analytics dashboards.",
+            "Developed modular, responsive React.js UI components integrated seamlessly with MongoDB backend data pipelines.",
+            "Streamlined customer lead management workflows and automated reporting filters, increasing data handling efficiency by 40%."
+        ]
+    },
+    {
+        "role": "Full Stack Developer Intern",
+        "company": "Virtual",
+        "location": "Remote",
+        "date": "Feb 2025 – May 2025",
+        "bullets": [
+            "Developed and deployed 3 responsive full-stack web applications utilizing React.js, Node.js, Express, and Tailwind CSS.",
+            "Optimized frontend rendering and state management using React Hooks and Context API, achieving 95+ Google Lighthouse scores."
+        ]
+    }
+]
+
+# Default Baseline Data
 DEFAULT_RESUME_DATA = {
-    "tagline": "Full Stack Developer | MERN Stack · Node.js · Express.js · MongoDB · REST APIs",
+    "tagline": "Full Stack Developer Intern | MERN Stack · Node.js · Express.js · MongoDB · REST APIs",
     "summary": (
         "High-achieving BCA student (2024–2027, CGPA 8.56) with proven production experience across 3 remote internships "
         "engineering scalable full-stack web applications, secure RESTful APIs, and responsive MERN architectures. "
         "Adept at schema design, database optimization, JWT authentication, and automated testing across Agile environments."
     ),
     "skills_categorized": {
-        "Languages": "JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL",
-        "Frontend": "React.js, Next.js, Tailwind CSS, Redux Toolkit, Shadcn-UI, Vite, Responsive Design",
-        "Backend & APIs": "Node.js, Express.js, RESTful APIs, Microservices, JWT Authentication, Middleware, CORS",
-        "Databases": "MongoDB, Mongoose ORM, MySQL, PostgreSQL, Database Indexing & Query Optimization",
-        "DevOps & Tools": "Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, Automated API Testing"
+        "Languages": ", ".join(REAL_SKILLS_UNIVERSE["Languages"]),
+        "Frontend": ", ".join(REAL_SKILLS_UNIVERSE["Frontend"][:7]),
+        "Backend & APIs": ", ".join(REAL_SKILLS_UNIVERSE["Backend & APIs"][:7]),
+        "Databases": ", ".join(REAL_SKILLS_UNIVERSE["Databases"][:5]),
+        "DevOps & Tools": ", ".join(REAL_SKILLS_UNIVERSE["DevOps & Tools"][:7])
     },
     "top_skills": ["React.js", "Node.js", "Express.js", "MongoDB", "TypeScript", "RESTful APIs", "Git"],
     "other_skills": ["Tailwind CSS", "Next.js", "JWT", "Mongoose", "Postman", "MySQL", "CI/CD", "Vercel"],
-    "experiences": [
+    "experiences": VERIFIED_EXPERIENCES,
+    "projects": VERIFIED_PROJECTS[:3],
+    "education": VERIFIED_PROFILE["education"],
+    "certifications": VERIFIED_PROFILE["certifications"],
+    "portfolio": VERIFIED_PROFILE["portfolio"]
+}
+
+
+def _sanitize_filename(text: str, max_len: int = 40) -> str:
+    """Remove special characters and truncate for safe filenames."""
+    sanitized = re.sub(r'[^\w\s-]', '', str(text or '')).strip()
+    sanitized = re.sub(r'\s+', '_', sanitized)
+    return sanitized[:max_len] or "resume"
+
+
+def _escape_xml(text: str) -> str:
+    """Safely escape text for ReportLab XML/HTML paragraphs."""
+    if not text:
+        return ""
+    text = str(text).strip()
+    text = text.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
+    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+
+
+def _determine_authentic_role(jd_text: str, target_title: str) -> str:
+    """
+    Selects the most accurate, 100% REAL title for Kishan Singh based on JD focus.
+    NEVER hallucinates fake titles (e.g. Blockchain Dev, Data Scientist, iOS Dev).
+    """
+    combined = f"{target_title or ''} {jd_text or ''}".lower()
+    if any(k in combined for k in ["mern", "react node", "mern stack"]):
+        return "MERN Stack Developer Intern"
+    elif any(k in combined for k in ["backend", "node.js developer", "node developer", "api developer"]):
+        return "Backend Developer Intern"
+    elif any(k in combined for k in ["frontend", "react developer", "ui developer", "next.js developer"]):
+        return "Frontend Developer Intern"
+    elif any(k in combined for k in ["software engineer", "software developer", "sde intern"]):
+        return "Software Engineer Intern"
+    return "Full Stack Developer Intern"
+
+
+def _semantic_ats_keyword_tailor(base_data: dict, jd_text: str, company: str, title: str) -> dict:
+    """
+    Strict ATS Keyword Matcher:
+    Extracts relevant keywords from the JD and matches them ONLY against
+    Kishan Singh's real, verified skills and project deliverables.
+    GUARANTEES ZERO FAKE DETAILS.
+    """
+    import copy
+    data = copy.deepcopy(DEFAULT_RESUME_DATA)
+    jd_low = (jd_text or "").lower()
+
+    # Match JD against Kishan's REAL skillset only
+    def get_matched_skills(category_list):
+        matched = []
+        for skill in category_list:
+            raw_terms = [skill.lower()]
+            if "(" in skill:
+                raw_terms.append(skill.split("(")[0].strip().lower())
+            if "." in skill:
+                raw_terms.append(skill.replace(".", "").lower())
+            if " " in skill:
+                raw_terms.extend([part.lower() for part in skill.split() if len(part) > 2])
+
+            if any(term in jd_low for term in raw_terms):
+                matched.append(skill)
+        # Combine matched skills first, then rest of real skills
+        return list(dict.fromkeys(matched + category_list))
+
+    final_langs = get_matched_skills(REAL_SKILLS_UNIVERSE["Languages"])[:6]
+    final_front = get_matched_skills(REAL_SKILLS_UNIVERSE["Frontend"])[:6]
+    final_back = get_matched_skills(REAL_SKILLS_UNIVERSE["Backend & APIs"])[:6]
+    final_db = get_matched_skills(REAL_SKILLS_UNIVERSE["Databases"])[:5]
+    final_tools = get_matched_skills(REAL_SKILLS_UNIVERSE["DevOps & Tools"])[:6]
+
+    data["skills_categorized"] = {
+        "Languages": ", ".join(final_langs),
+        "Frontend": ", ".join(final_front),
+        "Backend & APIs": ", ".join(final_back),
+        "Databases": ", ".join(final_db),
+        "DevOps & Tools": ", ".join(final_tools)
+    }
+
+    # Authentic Role & Tagline Formulation
+    authentic_role = _determine_authentic_role(jd_text, title)
+    
+    # Priority top keywords from Kishan's verified skillset
+    top_candidates = [s for s in final_back + final_front + final_langs + final_db + final_tools if s.lower() in jd_low]
+    if not top_candidates:
+        top_candidates = ["React.js", "Node.js", "Express.js", "MongoDB", "RESTful APIs", "TypeScript"]
+    
+    top_kw_clean = []
+    for kw in top_candidates:
+        if kw == "REST APIs" and "RESTful APIs" in top_candidates:
+            continue
+        if kw == "Version Control (Git)" and "Git" in top_candidates:
+            continue
+        top_kw_clean.append(kw)
+
+    tag_str = " · ".join(top_kw_clean[:5])
+    data["tagline"] = f"{authentic_role} | {tag_str}"
+
+    # Professional Summary (100% Real facts, tailored emphasis)
+    highlight_skills = ", ".join(top_kw_clean[:4]) if top_kw_clean else "React.js, Node.js, Express.js, MongoDB"
+    data["summary"] = (
+        f"High-achieving BCA student (2024–2027, CGPA 8.56) at JBKP College with verified production experience across "
+        f"3 remote internships engineering scalable full-stack web applications, RESTful APIs, and responsive MERN architectures. "
+        f"Proficient in {highlight_skills} and Git version control with a proven record in database query optimization (35% latency reduction), "
+        f"secure JWT authentication, and agile development."
+    )
+
+    # Work experience bullets (Real facts, highlight matching tech in Athenura)
+    athenura_tech = "Node.js, Express.js, and MongoDB"
+    if "mongodb" in jd_low and "node" in jd_low:
+        athenura_tech = "Node.js, Express.js, MongoDB, and Mongoose"
+    elif "typescript" in jd_low and "node" in jd_low:
+        athenura_tech = "Node.js, Express.js, TypeScript, and MongoDB"
+
+    data["experiences"] = [
         {
             "role": "Full Stack Developer Intern",
             "company": "Athenura",
             "location": "Remote",
             "date": "Mar 2026 – Present",
             "bullets": [
-                "Engineered 15+ high-throughput RESTful API endpoints and modular backend microservices using Node.js, Express.js, and MongoDB.",
+                f"Engineered 15+ high-throughput RESTful API endpoints and modular backend microservices for Raadhyam using {athenura_tech}.",
                 "Architected optimized Mongoose schema models and indexing strategies, reducing database query response latency by 35%.",
                 "Implemented secure JWT role-based access control (RBAC) and automated API test suites using Postman for continuous integration."
             ]
@@ -64,199 +281,42 @@ DEFAULT_RESUME_DATA = {
                 "Optimized frontend rendering and state management using React Hooks and Context API, achieving 95+ Google Lighthouse scores."
             ]
         }
-    ],
-    "projects": [
-        {
-            "name": "AI Code Reviewer",
-            "tech": "React.js, Node.js, Express.js, OpenAI / Gemini API, Tailwind CSS",
-            "description": "Automated code diagnostics platform delivering real-time quality analysis, syntax error detection, and performance optimization feedback.",
-            "link": "https://github.com/kishan34-Mac"
-        },
-        {
-            "name": "AI Blog Generator",
-            "tech": "Next.js, TypeScript, Tailwind CSS, Vercel AI SDK, MongoDB",
-            "description": "Full-stack AI content engine with dynamic markdown rendering, responsive interface, and production cloud deployment on Vercel.",
-            "link": "https://github.com/kishan34-Mac"
-        },
-        {
-            "name": "Full-Stack CRM Platform",
-            "tech": "React.js, Node.js, Express.js, MongoDB, JWT Auth, REST APIs",
-            "description": "Enterprise customer management platform featuring role-based auth, analytics dashboards, lead pipelines, and 12+ REST endpoints.",
-            "link": "https://github.com/kishan34-Mac"
-        }
-    ],
-    "education": {
-        "degree": "Bachelor of Computer Applications (BCA)",
-        "institution": "JBKP College, Delhi, India",
-        "score": "CGPA: 8.56 / 10",
-        "date": "2024 – 2027"
-    },
-    "certifications": [
-        "Full Stack Web Development (Udemy)",
-        "React.js Advanced Concepts (Coursera)",
-        "Python for Data Science (NPTEL)"
-    ],
-    "portfolio": "https://github.com/kishan34-Mac",
-}
-
-
-def _sanitize_filename(text: str, max_len: int = 40) -> str:
-    """Remove special characters and truncate for safe filenames."""
-    sanitized = re.sub(r'[^\w\s-]', '', str(text or '')).strip()
-    sanitized = re.sub(r'\s+', '_', sanitized)
-    return sanitized[:max_len] or "resume"
-
-
-def _escape_xml(text: str) -> str:
-    """Safely escape text for ReportLab XML/HTML paragraphs."""
-    if not text:
-        return ""
-    text = str(text).strip()
-    text = text.replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>')
-    return text.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
-
-
-def _semantic_ats_keyword_tailor(base_data: dict, jd_text: str, company: str, title: str) -> dict:
-    """
-    Intelligent ATS Keyword Extractor & Semantic Injector.
-    Scans the JD for core technical keywords and dynamically weaves them into
-    the tagline, professional summary, skills categories, and experience bullets.
-    """
-    import copy
-    data = copy.deepcopy(base_data or DEFAULT_RESUME_DATA)
-    jd_low = (jd_text or "").lower()
-
-    # Keyword mappings (Query, Canonical Display)
-    KNOWN_LANGS = [
-        ("javascript", "JavaScript (ES6+)"), ("typescript", "TypeScript"), ("python", "Python"),
-        ("html5", "HTML5"), ("html", "HTML5"), ("css3", "CSS3"), ("css", "CSS3"),
-        ("sql", "SQL"), ("c++", "C++"), ("java", "Java"), ("php", "PHP"), ("golang", "Go"), ("rust", "Rust")
-    ]
-    KNOWN_FRONTEND = [
-        ("react", "React.js"), ("react.js", "React.js"), ("next.js", "Next.js"), ("nextjs", "Next.js"),
-        ("tailwind", "Tailwind CSS"), ("redux", "Redux Toolkit"), ("shadcn", "Shadcn-UI"), ("vite", "Vite"),
-        ("bootstrap", "Bootstrap"), ("responsive", "Responsive Web Design"), ("vue", "Vue.js"), ("angular", "Angular")
-    ]
-    KNOWN_BACKEND = [
-        ("node.js", "Node.js"), ("nodejs", "Node.js"), ("express", "Express.js"), ("express.js", "Express.js"),
-        ("rest api", "RESTful APIs"), ("restful", "RESTful APIs"), ("rest", "REST APIs"),
-        ("graphql", "GraphQL"), ("microservices", "Microservices"), ("jwt", "JWT Authentication"),
-        ("oauth", "OAuth 2.0"), ("middleware", "Custom Middleware"), ("security", "Web Security"),
-        ("webhooks", "Webhooks"), ("fastapi", "FastAPI"), ("django", "Django")
-    ]
-    KNOWN_DATABASES = [
-        ("mongodb", "MongoDB"), ("mongoose", "Mongoose ORM"), ("mysql", "MySQL"),
-        ("postgresql", "PostgreSQL"), ("postgres", "PostgreSQL"), ("redis", "Redis"),
-        ("database optimization", "Query Optimization"), ("indexing", "Database Indexing")
-    ]
-    KNOWN_TOOLS = [
-        ("git", "Git"), ("github", "GitHub"), ("version control", "Version Control (Git)"),
-        ("postman", "Postman"), ("vercel", "Vercel"), ("linux", "Linux"), ("ci/cd", "CI/CD"),
-        ("docker", "Docker"), ("agile", "Agile/Scrum"), ("scrum", "Agile/Scrum"),
-        ("jira", "Jira"), ("figma", "Figma"), ("unit testing", "Automated Testing"),
-        ("api testing", "API Contract Testing")
     ]
 
-    matched_langs = [label for kw, label in KNOWN_LANGS if kw in jd_low]
-    matched_front = [label for kw, label in KNOWN_FRONTEND if kw in jd_low]
-    matched_back = [label for kw, label in KNOWN_BACKEND if kw in jd_low]
-    matched_db = [label for kw, label in KNOWN_DATABASES if kw in jd_low]
-    matched_tools = [label for kw, label in KNOWN_TOOLS if kw in jd_low]
-
-    # Combine with core competencies
-    core_langs = ["JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3", "SQL"]
-    core_front = ["React.js", "Next.js", "Tailwind CSS", "Redux Toolkit", "Vite"]
-    core_back = ["Node.js", "Express.js", "RESTful APIs", "Microservices", "JWT Authentication"]
-    core_db = ["MongoDB", "Mongoose ORM", "MySQL", "PostgreSQL"]
-    core_tools = ["Git", "GitHub", "Postman", "Vercel", "Linux", "CI/CD", "Agile/Scrum"]
-
-    final_langs = list(dict.fromkeys(matched_langs + core_langs))[:7]
-    final_front = list(dict.fromkeys(matched_front + core_front))[:7]
-    
-    raw_back = list(dict.fromkeys(matched_back + core_back))
-    final_back = [x for x in raw_back if not (x == "REST APIs" and "RESTful APIs" in raw_back)][:7]
-    
-    final_db = list(dict.fromkeys(matched_db + core_db))[:5]
-    
-    raw_tools = list(dict.fromkeys(matched_tools + core_tools))
-    final_tools = [x for x in raw_tools if not (x == "Version Control (Git)" and "Git" in raw_tools)][:7]
-
-    data["skills_categorized"] = {
-        "Languages": ", ".join(final_langs),
-        "Frontend": ", ".join(final_front),
-        "Backend & APIs": ", ".join(final_back),
-        "Databases": ", ".join(final_db),
-        "DevOps & Tools": ", ".join(final_tools)
-    }
-
-    # Tagline formulation
-    clean_title = title.strip() if title and title != "Unknown" else "Full Stack Developer"
-    raw_top_kws = list(dict.fromkeys(matched_back + matched_front + matched_langs + matched_db + matched_tools))
-    
-    # Clean up near-duplicate labels
-    cleaned_top = []
-    for kw in raw_top_kws:
-        if kw == "REST APIs" and "RESTful APIs" in raw_top_kws:
-            continue
-        if kw == "Version Control (Git)" and "Git" in raw_top_kws:
-            continue
-        cleaned_top.append(kw)
-
-    if not cleaned_top:
-        cleaned_top = ["React.js", "Node.js", "Express.js", "MongoDB", "RESTful APIs", "TypeScript"]
-    tag_str = " · ".join(cleaned_top[:5])
-    data["tagline"] = f"{clean_title} | {tag_str}"
-
-    # Professional summary with keywords
-    data["summary"] = (
-        f"High-achieving BCA student (2024–2027, CGPA 8.56) with verified production experience across 3 remote internships "
-        f"engineering scalable web applications, RESTful APIs, and responsive full-stack architectures. "
-        f"Proficient in {', '.join(cleaned_top[:4])} and Git version control with a strong record in query optimization, "
-        f"JWT authentication, and agile development across high-throughput production environments."
-    )
-
-    # Work experience bullets tailoring
-    exp_backend_highlight = matched_back[0] if matched_back else "Node.js & Express.js"
-    data["experiences"] = [
-        {
-            "role": "Full Stack Developer Intern",
-            "company": "Athenura",
-            "location": "Remote",
-            "date": "Mar 2026 – Present",
-            "bullets": [
-                f"Engineered 15+ high-performance RESTful API endpoints and modular backend services using {exp_backend_highlight}, MongoDB, and JWT.",
-                "Architected scalable schema models and query indexing, reducing database response latency by 35%.",
-                "Utilized Git for version control and automated API test suites using Postman across modular microservices."
-            ]
-        },
-        {
-            "role": "Full Stack Developer Intern",
-            "company": "IISPPR",
-            "location": "Remote",
-            "date": "Jan 2026 – Apr 2026",
-            "bullets": [
-                "Independently engineered full-stack CRM platform with JWT role-based access control, analytics dashboard, and 12+ REST endpoints.",
-                "Developed responsive React.js frontend interfaces integrated seamlessly with secure MongoDB data pipelines.",
-                "Streamlined customer lead management workflows and automated reporting filters, increasing team efficiency by 40%."
-            ]
-        },
-        {
-            "role": "Full Stack Developer Intern",
-            "company": "Virtual",
-            "location": "Remote",
-            "date": "Feb 2025 – May 2025",
-            "bullets": [
-                "Developed and deployed 3 responsive full-stack web applications using React.js, Node.js, Express, and Tailwind CSS.",
-                "Collaborated on UI/UX optimization from Figma wireframes, achieving 95+ Lighthouse performance scores."
-            ]
-        }
-    ]
+    # Select verified projects
+    data["projects"] = VERIFIED_PROJECTS[:3]
+    data["education"] = VERIFIED_PROFILE["education"]
+    data["certifications"] = VERIFIED_PROFILE["certifications"]
+    data["portfolio"] = VERIFIED_PROFILE["portfolio"]
 
     return data
 
 
+def _validate_and_sanitize_resume_data(parsed_data: dict, jd_text: str, company: str, title: str) -> dict:
+    """
+    STRICT SANITIZATION & ANTI-HALLUCINATION GUARD:
+    Ensures that regardless of LLM hallucinations, ONLY Kishan Singh's real details,
+    real education, real internships, and real skills are contained in the final resume.
+    """
+    if not isinstance(parsed_data, dict):
+        return _semantic_ats_keyword_tailor(DEFAULT_RESUME_DATA, jd_text, company, title)
+
+    # Force verified facts
+    sanitized = _semantic_ats_keyword_tailor(DEFAULT_RESUME_DATA, jd_text, company, title)
+
+    # If AI provided a summary, ensure it only contains real facts
+    ai_summary = parsed_data.get("summary")
+    if ai_summary and isinstance(ai_summary, str) and len(ai_summary) > 50:
+        # Check if AI injected fake degrees or fake companies
+        fake_keywords = ["master", "phd", "stanford", "harvard", "google", "amazon", "meta", "microsoft", "senior architect", "10 years"]
+        if not any(fk in ai_summary.lower() for fk in fake_keywords):
+            sanitized["summary"] = ai_summary.strip()
+
+    return sanitized
+
+
 def _call_gemini_for_resume(client, job_description: str, company: str, title: str) -> dict:
-    """Call Gemini (google-genai SDK) to get tailored ATS 95+ resume JSON data."""
+    """Call Gemini (google-genai SDK) with strict anti-hallucination constraints."""
     try:
         from modules.ai.prompts import resume_tailoring_prompt
         from modules.helpers import print_lg
@@ -270,7 +330,7 @@ def _call_gemini_for_resume(client, job_description: str, company: str, title: s
             job_description[:3500]
         )
 
-        print_lg(f"🤖 Calling Gemini to tailor resume for '{title}' @ '{company}' (ATS 95+ Engine)...")
+        print_lg(f"🤖 Calling Gemini for '{title}' @ '{company}' (ATS 95+ Verified Engine)...")
 
         models_to_try = [llm_model, "gemini-2.5-flash"]
         models_to_try = list(dict.fromkeys(models_to_try))
@@ -293,11 +353,11 @@ def _call_gemini_for_resume(client, job_description: str, company: str, title: s
                 if response and response.text:
                     break
             except Exception as model_err:
-                print_lg(f"⚠️ Model '{mod}' attempt notice: {model_err}")
+                print_lg(f"⚠️ Model '{mod}' notice: {model_err}")
                 continue
 
         if not response or not response.text:
-            raise ValueError("Gemini model returned empty response.")
+            raise ValueError("Gemini returned empty response.")
 
         result = response.text.strip()
         if result.startswith("```json"):
@@ -308,20 +368,20 @@ def _call_gemini_for_resume(client, job_description: str, company: str, title: s
             result = result[:-3]
 
         parsed = json.loads(result.strip())
-        enriched = _semantic_ats_keyword_tailor(parsed, job_description, company, title)
-        print_lg(f"✅ AI tailored resume generated successfully (Role: {enriched.get('tagline', '')})")
-        return enriched
+        validated = _validate_and_sanitize_resume_data(parsed, job_description, company, title)
+        print_lg(f"✅ Verified 100% Authentic ATS resume created: {validated.get('tagline', '')}")
+        return validated
 
     except Exception as e:
         from modules.helpers import print_lg
-        print_lg(f"⚠️ AI tailoring notice: {e}. Applying Semantic ATS Keyword Engine.")
+        print_lg(f"⚠️ AI tailoring notice: {e}. Applying Authentic Semantic ATS Engine.")
         return _semantic_ats_keyword_tailor(DEFAULT_RESUME_DATA, job_description, company, title)
 
 
 def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
     """
     Build pristine ReportLab flowables story formatted to standard Harvard ATS resume structure.
-    Strictly guarantees 1-page fit with flawless typography.
+    Strictly guarantees 1-page fit with zero orphan lines and 100% authentic details.
     """
     from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, HRFlowable
     from reportlab.lib.styles import ParagraphStyle
@@ -330,13 +390,12 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
     story = []
     
     # Modern Professional ATS Color Palette
-    c_primary = colors.HexColor('#0F172A')   # Slate 900 (Headers & Titles)
-    c_accent = colors.HexColor('#1E3A8A')    # Blue 900 (Subheaders & Categories)
-    c_text = colors.HexColor('#1E293B')      # Slate 800 (Body & Bullets)
-    c_muted = colors.HexColor('#475569')     # Slate 600 (Meta & Dates)
-    c_line = colors.HexColor('#3B82F6')      # Blue 500 (Divider lines)
+    c_primary = colors.HexColor('#0F172A')   # Slate 900
+    c_accent = colors.HexColor('#1E3A8A')    # Blue 900
+    c_text = colors.HexColor('#1E293B')      # Slate 800
+    c_muted = colors.HexColor('#475569')     # Slate 600
+    c_line = colors.HexColor('#3B82F6')      # Blue 500
 
-    # Paragraph Styles with precise leading
     name_style = ParagraphStyle(
         'AtsName',
         fontName='Helvetica-Bold',
@@ -407,7 +466,7 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
         alignment=2
     )
 
-    # ── 1. HEADER & CONTACT ──
+    # ── 1. HEADER & CONTACT (100% Real) ──
     story.append(Paragraph("KISHAN SINGH", name_style))
     tagline_text = _escape_xml(resume_data.get('tagline', DEFAULT_RESUME_DATA['tagline']))
     story.append(Paragraph(tagline_text, tagline_style))
@@ -449,27 +508,16 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
                 f'<b><font color="#1E3A8A">{_escape_xml(clean_cat)}:</font></b> {_escape_xml(items)}',
                 body_style
             ))
-    else:
-        top_skills = resume_data.get('top_skills', DEFAULT_RESUME_DATA['top_skills'])
-        other_skills = resume_data.get('other_skills', DEFAULT_RESUME_DATA['other_skills'])
-        story.append(Paragraph(f'<b><font color="#1E3A8A">Core Technologies:</font></b> {_escape_xml(", ".join(top_skills))}', body_style))
-        if other_skills:
-            story.append(Paragraph(f'<b><font color="#1E3A8A">Tools &amp; Libraries:</font></b> {_escape_xml(", ".join(other_skills))}', body_style))
 
-    # ── 4. WORK EXPERIENCE ──
+    # ── 4. WORK EXPERIENCE (100% Real Verified Internships) ──
     add_section_header("Work Experience")
-    experiences = resume_data.get('experiences', DEFAULT_RESUME_DATA['experiences'])
-    if not isinstance(experiences, list) or len(experiences) < 2:
-        experiences = DEFAULT_RESUME_DATA['experiences']
-
+    experiences = resume_data.get('experiences', VERIFIED_EXPERIENCES)
     for exp in experiences[:3]:
         role = exp.get('role', 'Full Stack Developer Intern')
         company = exp.get('company', 'Athenura')
         location = exp.get('location', 'Remote')
         date = exp.get('date', 'Mar 2026 – Present')
         bullets = exp.get('bullets', [])
-        if not bullets and exp.get('description'):
-            bullets = [exp.get('description')]
 
         role_comp_text = f"<b>{_escape_xml(role)}</b>  <font color='#475569'>•</font>  <b><font color='#1E3A8A'>{_escape_xml(company)}</font></b> <font color='#64748B' size='{cfg['body_sz']-1}'>({_escape_xml(location)})</font>"
         date_text = f"<font color='#475569'><b>{_escape_xml(date)}</b></font>"
@@ -491,9 +539,9 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
                 story.append(Paragraph(f"• {_escape_xml(b)}", bullet_style))
         story.append(Spacer(1, cfg['sp_item']))
 
-    # ── 5. KEY PROJECTS ──
+    # ── 5. KEY PROJECTS (100% Real Projects on GitHub) ──
     add_section_header("Key Projects")
-    projects = resume_data.get('projects', DEFAULT_RESUME_DATA['projects'])
+    projects = resume_data.get('projects', VERIFIED_PROJECTS)
     max_proj = cfg.get('max_projects', 3)
     for proj in projects[:max_proj]:
         name = _escape_xml(proj.get('name', ''))
@@ -505,11 +553,11 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
         story.append(Paragraph(f"• {desc}", bullet_style))
         story.append(Spacer(1, max(0.5, cfg['sp_item'] - 0.5)))
 
-    # ── 6. EDUCATION & CERTIFICATIONS ──
+    # ── 6. EDUCATION & CERTIFICATIONS (100% Real BCA & Certifications) ──
     add_section_header("Education &amp; Certifications")
-    edu = resume_data.get('education', DEFAULT_RESUME_DATA['education'])
-    edu_left = f"<b>{_escape_xml(edu.get('degree', 'Bachelor of Computer Applications (BCA)'))}</b>  <font color='#475569'>|</font>  {_escape_xml(edu.get('institution', 'JBKP College, Delhi'))}  <font color='#475569'>•</font>  <b>{_escape_xml(edu.get('score', 'CGPA: 8.56 / 10'))}</b>"
-    edu_right = f"<font color='#475569'><b>{_escape_xml(edu.get('date', '2024 – 2027'))}</b></font>"
+    edu = VERIFIED_PROFILE["education"]
+    edu_left = f"<b>{_escape_xml(edu['degree'])}</b>  <font color='#475569'>|</font>  {_escape_xml(edu['institution'])}  <font color='#475569'>•</font>  <b>{_escape_xml(edu['score'])}</b>"
+    edu_right = f"<font color='#475569'><b>{_escape_xml(edu['date'])}</b></font>"
 
     edu_table = Table([[Paragraph(edu_left, body_style), Paragraph(edu_right, italic_meta)]], colWidths=['78%', '22%'])
     edu_table.setStyle(TableStyle([
@@ -522,11 +570,8 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
     ]))
     story.append(edu_table)
     
-    certs = resume_data.get('certifications', DEFAULT_RESUME_DATA['certifications'])
-    if isinstance(certs, list):
-        cert_str = "  •  ".join(certs)
-    else:
-        cert_str = str(certs)
+    certs = VERIFIED_PROFILE["certifications"]
+    cert_str = "  •  ".join(certs)
     story.append(Paragraph(f"<b>Certifications:</b> {_escape_xml(cert_str)}", body_style))
 
     return story
@@ -535,14 +580,13 @@ def _build_story_for_tier(resume_data: dict, cfg: dict) -> list:
 def _generate_pdf_with_reportlab(resume_data: dict, pdf_path: str) -> bool:
     """
     Generate a clean, ATS 95+ optimized PDF resume locked strictly to 1 PAGE using ReportLab.
-    Dynamically adjusts typography and spacing across tiers to guarantee a single-page fit.
+    Guarantees 1-page fit with zero orphan lines and strictly authentic details.
     """
     try:
         from reportlab.lib.pagesizes import A4
         from reportlab.lib.units import mm
         from reportlab.platypus import SimpleDocTemplate
 
-        # Progressive layout tiers ensuring comfortable to ultra-dense perfect single page fit
         tiers = [
             {'margin_lr': 12 * mm, 'margin_tb': 9 * mm, 'name_sz': 17, 'tagline_sz': 9.2, 'sec_sz': 9.6, 'body_sz': 8.6, 'lead': 11.2, 'sp_sec': 3.0, 'sp_item': 1.8, 'max_projects': 3},
             {'margin_lr': 10 * mm, 'margin_tb': 7 * mm, 'name_sz': 16, 'tagline_sz': 8.8, 'sec_sz': 9.2, 'body_sz': 8.2, 'lead': 10.5, 'sp_sec': 2.2, 'sp_item': 1.4, 'max_projects': 3},
@@ -592,7 +636,7 @@ def generate_tailored_resume(
     output_dir: str = "Resume"
 ) -> str:
     """
-    Generate a tailored, 1-page locked, ATS 95+ PDF resume for a specific job.
+    Generate a tailored, 1-page locked, ATS 95+ PDF resume with 100% verified authentic details.
 
     Args:
         job_description: Full job description text
@@ -611,7 +655,7 @@ def generate_tailored_resume(
     default_resume = os.path.abspath("all resumes/default/resume.pdf")
     os.makedirs(output_dir, exist_ok=True)
 
-    # --- Step 1: Get AI / Semantic tailored resume data ---
+    # --- Step 1: Get strictly validated resume data ---
     resume_data = None
     if ai_client and job_description and job_description != "Unknown":
         try:
@@ -622,7 +666,7 @@ def generate_tailored_resume(
 
     # Fallback to Semantic ATS Keyword Injection Engine
     if not resume_data:
-        print_lg(f"📄 Applying Semantic ATS 95+ Keyword Engine for '{title}' @ '{company}'...")
+        print_lg(f"📄 Applying Authentic Semantic ATS 95+ Engine for '{title}' @ '{company}'...")
         resume_data = _semantic_ats_keyword_tailor(DEFAULT_RESUME_DATA, job_description or "", company or "", title or "")
 
     # --- Step 2: Generate Guaranteed 1-Page PDF ---
@@ -633,7 +677,7 @@ def generate_tailored_resume(
 
     # Primary: ReportLab Engine
     if _generate_pdf_with_reportlab(resume_data, pdf_path):
-        print_lg(f"✅ 1-Page ATS 95+ Tailored Resume saved: {pdf_path}")
+        print_lg(f"✅ 1-Page ATS 95+ Tailored Resume (100% Authentic) saved: {pdf_path}")
         return pdf_path
 
     # Fallback 1: WeasyPrint

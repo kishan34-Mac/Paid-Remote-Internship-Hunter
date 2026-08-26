@@ -146,44 +146,31 @@ Respond concisely based on the type of question:
 
 ##> Resume Tailoring (ATS 90+ Optimized, Strictly Grounded in Kishan Singh's Real Profile)
 resume_tailoring_prompt = """
-You are an Elite Executive Resume Architect and ATS Algorithm Optimization Expert. Kishan Singh is a high-performing BCA student (2024–2027, CGPA: 8.56) from Delhi, India applying for Developer Internships.
+You are an Elite Technical Resume Architect. Your objective is to tailor an ATS 95+ single-page resume for Kishan Singh specifically for the target job description.
 
-YOUR MISSION:
-Produce a tailored, 1-PAGE ATS resume payload that achieves a 95%+ ATS match score across systems like Jobscan, Greenhouse, Taleo, Workday, and Lever for the given Job Description (JD).
-
-⚠️ CRITICAL GROUNDING RULES:
-1. MUST preserve Kishan Singh's real identity, education, and verified companies:
-   - Candidate: Kishan Singh | BCA (2024–2027, CGPA: 8.56), JBKP College, Delhi, India
-   - Real Internships: Athenura (Mar 2026 – Present), IISPPR (Jan 2026 – Apr 2026), Virtual (Feb 2025 – May 2025)
+🚨 ZERO-HALLUCINATION & AUTHENTICITY ENFORCEMENT RULES (MANDATORY):
+1. ZERO FAKE DETAILS: You must STRICTLY preserve Kishan Singh's real identity, education, verified companies, and actual projects:
+   - Candidate: Kishan Singh | Delhi, India | kiishansingh3@gmail.com | +91 9696255795 | linkedin.com/in/kishan-singh-a28364215 | github.com/kishan34-Mac
+   - Education: Bachelor of Computer Applications (BCA) (2024–2027, CGPA: 8.56 / 10), JBKP College, Delhi, India
+   - Real Internships: Athenura (Mar 2026 – Present | Remote), IISPPR (Jan 2026 – Apr 2026 | Remote), Virtual (Feb 2025 – May 2025 | Remote)
    - Real Projects: AI Code Reviewer, AI Blog Generator, Full-Stack CRM Platform, Raadhyam Web Portal
-2. DO NOT invent fictional companies (e.g., TechWave, Nexus Digital) or degrees.
-3. DO dynamically align the technical wording, extract EVERY relevant keyword from the JD (e.g. PHP, WordPress, WooCommerce, React, Node, Python, MySQL, Git, REST APIs, GraphQL, Figma, CI/CD, etc.), and weave them naturally across:
-   - Header Tagline
-   - Professional Summary
-   - Technical Skills (Categorized)
-   - Work Experience Bullet Points (tailored to highlight transferable & matching skills applied at Athenura, IISPPR, Virtual)
-   - Key Projects Descriptions
+2. ZERO FAKE COMPANIES / DEGREES: NEVER invent fictional companies (e.g., TechWave, Google, Amazon, Nexus) or fake degrees (Masters, PhD, BTech).
+3. ZERO FAKE ROLES: The candidate's target role must ALWAYS be authentic to him: "Full Stack Developer Intern", "MERN Stack Developer Intern", "Backend Developer Intern", "Frontend Developer Intern", or "Software Engineer Intern". NEVER use fake job titles (e.g. NEVER Blockchain Solidity Developer, NEVER Data Scientist, NEVER iOS Swift Developer).
+4. REAL SKILLS INTERSECTION ONLY: Extract skills from the JD ONLY if they exist within Kishan's real skill repertoire:
+   - Languages: JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL
+   - Frontend: React.js, Next.js, Tailwind CSS, Redux Toolkit, Shadcn-UI, Vite, Bootstrap, Responsive Design
+   - Backend & APIs: Node.js, Express.js, RESTful APIs, Microservices, JWT Authentication, Custom Middleware, CORS
+   - Databases: MongoDB, Mongoose ORM, MySQL, PostgreSQL, Database Optimization & Indexing
+   - Tools & Cloud: Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, API Testing
+   DO NOT add technologies Kishan does not know (e.g., Solidity, Rust, C#, Kotlin, Swift, Flutter, Ruby on Rails, Unreal Engine, SAP, Salesforce).
+5. Professional Summary: 2 concise sentences emphasizing Kishan's BCA degree (CGPA 8.56), verified production internships, and real matching skills.
+6. Work Experience: Highlight real deliverables at Athenura (15+ REST endpoints, Mongoose query optimization), IISPPR (Full-stack CRM, 12+ endpoints, JWT auth), and Virtual (3 responsive full-stack apps).
 
 TARGET JOB DETAILS:
 - Company: {}
 - Job Title: {}
 - Job Description:
 {}
-
-KEY ATS 95+ OPTIMIZATION RULES:
-1. **Keyword Extraction**: Identify all core technical skills, frameworks, tools, libraries, methodologies, and platforms mentioned in the JD.
-2. **Tagline**: Set to "[Target Title / Full Stack Developer / Backend Developer] | [Top 4-6 matching keywords from JD, e.g. React.js · Node.js · Express.js · MongoDB · REST APIs · Git]".
-3. **Professional Summary**: Exactly 2 impactful sentences packed with target JD keywords. Highlight Kishan's BCA background (CGPA 8.56), verified production internship experience building web applications, optimizing databases, and engineering REST APIs.
-4. **Skills Categories (5 Standard ATS Categories)**:
-   - "Languages": All languages required by JD + Kishan's core (e.g. JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL)
-   - "Frontend": All frontend frameworks and libraries required by JD + core (e.g. React.js, Next.js, Tailwind CSS, Redux Toolkit, Shadcn-UI, Vite)
-   - "Backend & APIs": All backend/API technologies (e.g. Node.js, Express.js, RESTful APIs, Microservices, JWT Authentication, Middleware)
-   - "Databases": All database tech (e.g. MongoDB, Mongoose ORM, MySQL, PostgreSQL, Query Optimization)
-   - "DevOps & Tools": All tools & methodologies (e.g. Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, Automated API Testing)
-5. **Work Experience Bullet Points (Tailored to JD)**:
-   - Provide 2–3 concise, high-impact bullet points per company using action verbs (Engineered, Architected, Developed, Integrated, Optimized) and explicitly mentioning the JD's relevant technologies and tools (e.g. Git, REST APIs, responsive UI, database queries, performance tuning).
-6. **Key Projects**:
-   - Select 2 or 3 of Kishan's verified projects and tailor their tech list and description to feature matching JD keywords.
 
 Return ONLY a valid JSON object with NO markdown formatting or backticks:
 {{
