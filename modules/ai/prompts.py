@@ -170,15 +170,16 @@ TARGET JOB DETAILS:
 - Job Description:
 {}
 
-KEY ATS 90+ OPTIMIZATION RULES:
-1. **Keyword Extraction**: Identify all technical skills, frameworks, tools, libraries, methodologies, and platforms mentioned in the JD.
-2. **Tagline**: Set to "[Target Title / Full Stack Developer] | [Top 4-6 matching keywords from JD, e.g. React.js · Node.js · PHP · WordPress · REST APIs · Git]".
-3. **Professional Summary**: Exactly 2 impactful sentences packed with target JD keywords. Highlight Kishan's BCA background (CGPA 8.56), verified internship experience building production web applications, optimizing performance, and integrating APIs.
-4. **Skills Categories (4 Standard ATS Categories)**:
-   - "languages": All languages required by JD + Kishan's core (e.g. JavaScript (ES6+), TypeScript, PHP, Python, HTML5, CSS3, SQL)
-   - "frameworks": All frameworks, CMS, and libraries required by JD + core (e.g. React.js, WordPress, WooCommerce, Node.js, Express.js, Next.js, Tailwind CSS, Redux, jQuery)
-   - "databases_backend": All backend/database tech (e.g. MySQL, MongoDB, Mongoose, RESTful APIs, GraphQL, JWT, Payment Gateways, Webhooks)
-   - "developer_tools": All tools & methodologies (e.g. Git, GitHub, Version Control, Postman, Vercel, Figma, Linux, CI/CD, Agile/Scrum, SEO, Performance Optimization)
+KEY ATS 95+ OPTIMIZATION RULES:
+1. **Keyword Extraction**: Identify all core technical skills, frameworks, tools, libraries, methodologies, and platforms mentioned in the JD.
+2. **Tagline**: Set to "[Target Title / Full Stack Developer / Backend Developer] | [Top 4-6 matching keywords from JD, e.g. React.js · Node.js · Express.js · MongoDB · REST APIs · Git]".
+3. **Professional Summary**: Exactly 2 impactful sentences packed with target JD keywords. Highlight Kishan's BCA background (CGPA 8.56), verified production internship experience building web applications, optimizing databases, and engineering REST APIs.
+4. **Skills Categories (5 Standard ATS Categories)**:
+   - "Languages": All languages required by JD + Kishan's core (e.g. JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL)
+   - "Frontend": All frontend frameworks and libraries required by JD + core (e.g. React.js, Next.js, Tailwind CSS, Redux Toolkit, Shadcn-UI, Vite)
+   - "Backend & APIs": All backend/API technologies (e.g. Node.js, Express.js, RESTful APIs, Microservices, JWT Authentication, Middleware)
+   - "Databases": All database tech (e.g. MongoDB, Mongoose ORM, MySQL, PostgreSQL, Query Optimization)
+   - "DevOps & Tools": All tools & methodologies (e.g. Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, Automated API Testing)
 5. **Work Experience Bullet Points (Tailored to JD)**:
    - Provide 2–3 concise, high-impact bullet points per company using action verbs (Engineered, Architected, Developed, Integrated, Optimized) and explicitly mentioning the JD's relevant technologies and tools (e.g. Git, REST APIs, responsive UI, database queries, performance tuning).
 6. **Key Projects**:
@@ -186,64 +187,68 @@ KEY ATS 90+ OPTIMIZATION RULES:
 
 Return ONLY a valid JSON object with NO markdown formatting or backticks:
 {{
-  "tagline": "Full Stack Developer | React.js · Node.js · Express.js · MongoDB · Python · Git",
-  "summary": "Results-driven BCA student (CGPA 8.56) with verified internship experience engineering scalable web applications, REST APIs, and responsive frontends. Proven track record in full-stack architecture, database optimization, and Git version control across high-throughput production environments.",
+  "tagline": "Full Stack Developer | MERN Stack · Node.js · Express.js · MongoDB · REST APIs",
+  "summary": "High-achieving BCA student (2024–2027, CGPA 8.56) with proven production experience across 3 remote internships engineering scalable full-stack web applications, secure RESTful APIs, and responsive MERN architectures. Adept at schema design, database optimization, JWT authentication, and automated testing across Agile environments.",
   "skills_categorized": {{
-    "languages": "JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL",
-    "frameworks": "React.js, Node.js, Express.js, Next.js, Tailwind CSS, Redux, Shadcn-UI, Vite",
-    "databases_backend": "MongoDB, MySQL, Mongoose, RESTful APIs, Microservices, JWT Authentication",
-    "developer_tools": "Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, Performance Optimization"
+    "Languages": "JavaScript (ES6+), TypeScript, Python, HTML5, CSS3, SQL",
+    "Frontend": "React.js, Next.js, Tailwind CSS, Redux Toolkit, Shadcn-UI, Vite, Responsive Design",
+    "Backend & APIs": "Node.js, Express.js, RESTful APIs, Microservices, JWT Authentication, Middleware, CORS",
+    "Databases": "MongoDB, Mongoose ORM, MySQL, PostgreSQL, Database Indexing & Query Optimization",
+    "DevOps & Tools": "Git, GitHub, Postman, Vercel, Linux, CI/CD, Agile/Scrum, Automated API Testing"
   }},
-  "top_skills": ["React.js", "Node.js", "MongoDB", "Express.js", "TypeScript", "Python", "Git", "REST APIs"],
-  "other_skills": ["Tailwind CSS", "MySQL", "Next.js", "JWT", "Postman", "GitHub", "CI/CD"],
+  "top_skills": ["React.js", "Node.js", "Express.js", "MongoDB", "TypeScript", "RESTful APIs", "Git"],
+  "other_skills": ["Tailwind CSS", "Next.js", "JWT", "Mongoose", "Postman", "MySQL", "CI/CD", "Vercel"],
   "experiences": [
     {{
       "role": "Full Stack Developer Intern",
-      "company": "Athenura • Remote",
+      "company": "Athenura",
+      "location": "Remote",
       "date": "Mar 2026 – Present",
       "bullets": [
-        "Engineered 15+ RESTful API endpoints and modular backend services using Node.js, Express.js, and MongoDB with secure JWT authorization.",
-        "Architected scalable schema designs and query optimizations, reducing database response latency by 35%.",
-        "Utilized Git for version control and automated API contract testing with Postman across modular microservices."
+        "Engineered 15+ high-throughput RESTful API endpoints and modular backend microservices using Node.js, Express.js, and MongoDB.",
+        "Architected optimized Mongoose schema models and indexing strategies, reducing database query response latency by 35%.",
+        "Implemented secure JWT role-based access control (RBAC) and automated API test suites using Postman for continuous integration."
       ]
     }},
     {{
       "role": "Full Stack Developer Intern",
-      "company": "IISPPR • Remote",
+      "company": "IISPPR",
+      "location": "Remote",
       "date": "Jan 2026 – Apr 2026",
       "bullets": [
-        "Independently engineered full-stack CRM platform with JWT role-based access control, analytics dashboard, and 12+ REST endpoints.",
-        "Developed responsive React.js frontend interfaces integrated seamlessly with secure MongoDB data pipeline.",
-        "Built automated reporting filters and lead management workflows, boosting team data processing speed."
+        "Independently designed and built a full-stack CRM platform with 12+ RESTful endpoints, role-based auth, and dynamic analytics dashboards.",
+        "Developed modular, responsive React.js UI components integrated seamlessly with MongoDB backend data pipelines.",
+        "Streamlined customer lead management workflows and automated reporting filters, increasing data handling efficiency by 40%."
       ]
     }},
     {{
       "role": "Full Stack Developer Intern",
-      "company": "Virtual • Remote",
+      "company": "Virtual",
+      "location": "Remote",
       "date": "Feb 2025 – May 2025",
       "bullets": [
-        "Developed and deployed 3 responsive full-stack web applications using React.js, Node.js, Express, and Tailwind CSS.",
-        "Collaborated on UI/UX optimization, cross-browser compatibility, and state management via React Hooks."
+        "Developed and deployed 3 responsive full-stack web applications utilizing React.js, Node.js, Express, and Tailwind CSS.",
+        "Optimized frontend rendering and state management using React Hooks and Context API, achieving 95+ Google Lighthouse scores."
       ]
     }}
   ],
   "projects": [
     {{
       "name": "AI Code Reviewer",
-      "tech": "React.js, Node.js, Express.js, OpenAI API, Tailwind CSS, Git",
-      "description": "Automated code analysis platform delivering real-time quality diagnostics, syntax feedback, and optimization suggestions.",
+      "tech": "React.js, Node.js, Express.js, OpenAI / Gemini API, Tailwind CSS",
+      "description": "Automated code diagnostics platform delivering real-time quality analysis, syntax error detection, and performance optimization feedback.",
       "link": "https://github.com/kishan34-Mac"
     }},
     {{
       "name": "AI Blog Generator",
-      "tech": "Next.js, TypeScript, Tailwind CSS, Vercel AI SDK, MongoDB, Git",
-      "description": "Full-stack AI content engine with dynamic markdown rendering, responsive UI, and live Vercel cloud deployment.",
+      "tech": "Next.js, TypeScript, Tailwind CSS, Vercel AI SDK, MongoDB",
+      "description": "Full-stack AI content engine with dynamic markdown rendering, responsive interface, and production cloud deployment on Vercel.",
       "link": "https://github.com/kishan34-Mac"
     }},
     {{
       "name": "Full-Stack CRM Platform",
-      "tech": "React.js, Node.js, Express.js, MongoDB, JWT, REST APIs, Git",
-      "description": "Enterprise customer management platform with JWT role-based access control, analytics dashboard, and 12+ REST endpoints.",
+      "tech": "React.js, Node.js, Express.js, MongoDB, JWT Auth, REST APIs",
+      "description": "Enterprise customer management platform featuring role-based auth, analytics dashboards, lead pipelines, and 12+ REST endpoints.",
       "link": "https://github.com/kishan34-Mac"
     }}
   ],

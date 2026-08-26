@@ -11,55 +11,56 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    font-size: 8.8pt;
-    color: #374151;
+    font-size: 8.6pt;
+    color: #1e293b;
     line-height: 1.35;
     background: #ffffff;
     -webkit-print-color-adjust: exact;
   }
   /* ── HEADER ── */
-  .header { text-align: center; border-bottom: 1.8px solid #2563EB; padding-bottom: 5px; margin-bottom: 6px; }
-  .name { font-size: 17pt; font-weight: 700; color: #1e3a8a; letter-spacing: 0.5px; line-height: 1.1; }
-  .tagline { font-size: 9pt; color: #2563EB; font-weight: 600; margin-top: 2px; }
-  .contact { font-size: 8.2pt; color: #4b5563; margin-top: 3px; }
-  .contact a { color: #2563EB; text-decoration: none; }
+  .header { text-align: center; margin-bottom: 6px; }
+  .name { font-size: 17pt; font-weight: 700; color: #0f172a; letter-spacing: 0.5px; line-height: 1.1; }
+  .tagline { font-size: 8.8pt; color: #1e3a8a; font-weight: 700; margin-top: 2px; }
+  .contact { font-size: 8.0pt; color: #475569; margin-top: 3px; }
+  .contact a { color: #1e3a8a; text-decoration: none; font-weight: 500; }
   
   /* ── SECTIONS ── */
-  .section { margin-bottom: 6px; }
+  .section { margin-bottom: 5px; }
   .section-title {
-    font-size: 9.2pt; font-weight: 700; color: #1e3a8a;
+    font-size: 9.0pt; font-weight: 700; color: #0f172a;
     text-transform: uppercase; letter-spacing: 0.8px;
-    border-bottom: 0.8px solid #bfdbfe; padding-bottom: 1px; margin-bottom: 4px;
+    border-bottom: 1.2px solid #3b82f6; padding-bottom: 1.5px; margin-bottom: 3.5px;
   }
   
   /* ── SUMMARY ── */
-  .summary p { font-size: 8.5pt; color: #374151; line-height: 1.35; }
+  .summary p { font-size: 8.4pt; color: #1e293b; line-height: 1.35; }
   
   /* ── SKILLS ── */
-  .skills-container { font-size: 8.5pt; }
+  .skills-container { font-size: 8.4pt; }
   .skill-row { margin-bottom: 2px; line-height: 1.3; }
   .skill-label { font-weight: 700; color: #1e3a8a; }
   
   /* ── EXPERIENCE ── */
-  .exp-item { margin-bottom: 5px; }
+  .exp-item { margin-bottom: 4.5px; }
   .exp-header { display: flex; justify-content: space-between; align-items: baseline; }
-  .exp-role { font-weight: 700; font-size: 8.8pt; color: #1e3a8a; }
-  .exp-date { font-size: 8.2pt; color: #6b7280; font-style: italic; }
-  .exp-company { font-size: 8.4pt; color: #4b5563; font-style: italic; margin-bottom: 2px; }
+  .exp-role { font-weight: 700; font-size: 8.6pt; color: #0f172a; }
+  .exp-company { font-weight: 700; color: #1e3a8a; }
+  .exp-loc { font-size: 8.0pt; color: #64748b; font-weight: normal; }
+  .exp-date { font-size: 8.2pt; color: #475569; font-weight: 700; }
   .exp-bullets { list-style: disc; margin-left: 14px; }
-  .exp-bullets li { font-size: 8.4pt; color: #374151; margin-bottom: 1px; line-height: 1.3; }
+  .exp-bullets li { font-size: 8.3pt; color: #1e293b; margin-bottom: 1px; line-height: 1.3; }
   
   /* ── PROJECTS ── */
-  .proj-item { margin-bottom: 4px; }
-  .proj-name { font-weight: 700; font-size: 8.6pt; color: #1e3a8a; }
-  .proj-tech { font-size: 8.2pt; color: #2563EB; font-style: italic; }
-  .proj-desc { font-size: 8.3pt; color: #374151; margin-left: 14px; list-style: disc; }
+  .proj-item { margin-bottom: 3.5px; }
+  .proj-name { font-weight: 700; font-size: 8.5pt; color: #0f172a; }
+  .proj-tech { font-size: 8.0pt; color: #2563eb; font-style: italic; }
+  .proj-desc { font-size: 8.3pt; color: #1e293b; margin-left: 14px; list-style: disc; }
   .proj-desc li { margin-bottom: 1px; line-height: 1.3; }
   
   /* ── EDUCATION & CERTIFICATIONS ── */
-  .edu-row { display: flex; justify-content: space-between; font-size: 8.5pt; margin-bottom: 2px; }
-  .edu-name { font-weight: 600; color: #1f2937; }
-  .cert-row { font-size: 8.3pt; color: #374151; margin-top: 2px; line-height: 1.3; }
+  .edu-row { display: flex; justify-content: space-between; font-size: 8.4pt; margin-bottom: 2px; }
+  .edu-name { font-weight: 700; color: #0f172a; }
+  .cert-row { font-size: 8.2pt; color: #1e293b; margin-top: 2px; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -69,12 +70,11 @@
   <div class="name">KISHAN SINGH</div>
   <div class="tagline">{{ tagline }}</div>
   <div class="contact">
-    kiishansingh3@gmail.com &nbsp;•&nbsp;
-    +91-9696255795 &nbsp;•&nbsp;
-    Delhi, India &nbsp;•&nbsp;
-    <a href="https://www.linkedin.com/in/kishan-singh-a28364215">LinkedIn</a> &nbsp;•&nbsp;
-    <a href="https://github.com/kishan34-Mac">GitHub</a>
-    {% if portfolio %} &nbsp;•&nbsp; <a href="{{ portfolio }}">Portfolio</a>{% endif %}
+    kiishansingh3@gmail.com &nbsp;|&nbsp;
+    +91 9696255795 &nbsp;|&nbsp;
+    Delhi, India &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/kishan-singh-a28364215">linkedin.com/in/kishan-singh-a28364215</a> &nbsp;|&nbsp;
+    <a href="https://github.com/kishan34-Mac">github.com/kishan34-Mac</a>
   </div>
 </div>
 
@@ -84,7 +84,7 @@
   <p>{{ summary }}</p>
 </div>
 
-<!-- TECHNICAL SKILLS (ATS 90+ Categorized) -->
+<!-- TECHNICAL SKILLS (ATS 95+ Categorized) -->
 <div class="section">
   <div class="section-title">Technical Skills</div>
   <div class="skills-container">
@@ -95,7 +95,7 @@
     {% else %}
       <div class="skill-row"><span class="skill-label">Core Technologies:</span> {{ top_skills|join(', ') }}</div>
       {% if other_skills %}
-      <div class="skill-row"><span class="skill-label">Libraries &amp; Tools:</span> {{ other_skills|join(', ') }}</div>
+      <div class="skill-row"><span class="skill-label">Tools &amp; Libraries:</span> {{ other_skills|join(', ') }}</div>
       {% endif %}
     {% endif %}
   </div>
@@ -104,47 +104,19 @@
 <!-- WORK EXPERIENCE -->
 <div class="section">
   <div class="section-title">Work Experience</div>
-
+  {% for exp in experiences[:3] %}
   <div class="exp-item">
     <div class="exp-header">
-      <span class="exp-role">Full Stack Developer Intern</span>
-      <span class="exp-date">Mar 2026 – Present</span>
+      <span class="exp-role">{{ exp.role }} &nbsp;•&nbsp; <span class="exp-company">{{ exp.company }}</span> <span class="exp-loc">({{ exp.location }})</span></span>
+      <span class="exp-date">{{ exp.date }}</span>
     </div>
-    <div class="exp-company">Athenura &nbsp;•&nbsp; Remote</div>
     <ul class="exp-bullets">
-      <li>Engineered 15+ RESTful API endpoints for Raadhyam using Node.js, Express.js, and MongoDB with JWT auth.</li>
-      <li>Architected scalable schema designs and query optimizations, reducing database response latency by 35%.</li>
-      <li>Integrated modular middleware services and streamlined API contract testing with Postman.</li>
-      {% if exp1_extra %}<li>{{ exp1_extra }}</li>{% endif %}
+      {% for bullet in exp.bullets %}
+      <li>{{ bullet }}</li>
+      {% endfor %}
     </ul>
   </div>
-
-  <div class="exp-item">
-    <div class="exp-header">
-      <span class="exp-role">Full Stack Developer Intern</span>
-      <span class="exp-date">Jan 2026 – Apr 2026</span>
-    </div>
-    <div class="exp-company">IISPPR &nbsp;•&nbsp; Remote</div>
-    <ul class="exp-bullets">
-      <li>Independently engineered full-stack CRM system from scratch with JWT role-based access control and 12+ REST endpoints.</li>
-      <li>Developed responsive React.js frontend interfaces integrated seamlessly with secure MongoDB data pipeline.</li>
-      <li>Built automated reporting filters and lead management workflows, boosting team data processing speed.</li>
-      {% if exp2_extra %}<li>{{ exp2_extra }}</li>{% endif %}
-    </ul>
-  </div>
-
-  <div class="exp-item">
-    <div class="exp-header">
-      <span class="exp-role">Full Stack Developer Intern</span>
-      <span class="exp-date">Feb 2025 – May 2025</span>
-    </div>
-    <div class="exp-company">Virtual &nbsp;•&nbsp; Remote</div>
-    <ul class="exp-bullets">
-      <li>Developed and deployed 3 responsive full-stack web applications using React.js, Node.js, Express, and Tailwind CSS.</li>
-      <li>Collaborated on UI/UX optimization, cross-browser compatibility, and state management via React Hooks.</li>
-      {% if exp3_extra %}<li>{{ exp3_extra }}</li>{% endif %}
-    </ul>
-  </div>
+  {% endfor %}
 </div>
 
 <!-- KEY PROJECTS -->
@@ -154,7 +126,7 @@
   <div class="proj-item">
     <div>
       <span class="proj-name">{{ project.name }}</span>
-      &nbsp;&nbsp;<span class="proj-tech">[{{ project.tech }}]</span>
+      &nbsp;|&nbsp; <span class="proj-tech">[{{ project.tech }}]</span>
     </div>
     <ul class="proj-desc">
       <li>{{ project.description }}</li>
@@ -167,11 +139,11 @@
 <div class="section">
   <div class="section-title">Education &amp; Certifications</div>
   <div class="edu-row">
-    <div><b>Bachelor of Computer Applications (BCA)</b> | JBKP College, Delhi • CGPA: 8.56 / 10</div>
-    <div style="color: #6b7280; font-style: italic;">2024 – 2027</div>
+    <div><span class="edu-name">Bachelor of Computer Applications (BCA)</span> | JBKP College, Delhi &nbsp;•&nbsp; <b>CGPA: 8.56 / 10</b></div>
+    <div style="color: #475569; font-weight: 700;">2024 – 2027</div>
   </div>
   <div class="cert-row">
-    <b>Certifications:</b> Full Stack Web Development (Udemy) &nbsp;•&nbsp; React.js Advanced (Coursera) &nbsp;•&nbsp; Python for Data Science (NPTEL)
+    <b>Certifications:</b> Full Stack Web Development (Udemy) &nbsp;•&nbsp; React.js Advanced Concepts (Coursera) &nbsp;•&nbsp; Python for Data Science (NPTEL)
   </div>
 </div>
 
